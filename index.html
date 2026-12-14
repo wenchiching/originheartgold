@@ -239,9 +239,10 @@ button.evo-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px
 <script src="sprites-shiny-6.js"></script>
 <script>
 (function(){var css="";
-if(window.__sheetNormal&&window.__sheetNormal.length>1000)css+=':root{--sheet-normal:url("data:image/webp;base64,'+window.__sheetNormal+'")}';
-if(window.__sheetShiny&&window.__sheetShiny.length>1000)css+=':root{--sheet-shiny:url("data:image/webp;base64,'+window.__sheetShiny+'")}';
+if(window.__sheetNormal&&window.__sheetNormal.length>1000){var n='url("data:image/webp;base64,'+window.__sheetNormal+'")';css+='.sprite{background-image:'+n+'} .sprite.always-normal{background-image:'+n+'!important} :root{--sheet-normal:'+n+'}';}
+if(window.__sheetShiny&&window.__sheetShiny.length>1000){var h='url("data:image/webp;base64,'+window.__sheetShiny+'")';css+='body.shiny .sprite{background-image:'+h+'} .sprite.always-shiny{background-image:'+h+'!important} :root{--sheet-shiny:'+h+'}';}
 if(css){var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);}
+document.title=document.title+" [img:"+(window.__sheetNormal||"").length+"/"+(window.__sheetShiny||"").length+"]";
 })();
 </script>
 </head>
