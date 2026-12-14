@@ -238,9 +238,10 @@ button.evo-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px
 <script src="sprites-shiny-5.js"></script>
 <script src="sprites-shiny-6.js"></script>
 <script>
-(function(){var r=document.documentElement.style;
-if(window.__sheetNormal&&window.__sheetNormal.length>1000)r.setProperty("--sheet-normal","url(data:image/webp;base64,"+window.__sheetNormal+")");
-if(window.__sheetShiny&&window.__sheetShiny.length>1000)r.setProperty("--sheet-shiny","url(data:image/webp;base64,"+window.__sheetShiny+")");
+(function(){var css="";
+if(window.__sheetNormal&&window.__sheetNormal.length>1000)css+=':root{--sheet-normal:url("data:image/webp;base64,'+window.__sheetNormal+'")}';
+if(window.__sheetShiny&&window.__sheetShiny.length>1000)css+=':root{--sheet-shiny:url("data:image/webp;base64,'+window.__sheetShiny+'")}';
+if(css){var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);}
 })();
 </script>
 </head>
