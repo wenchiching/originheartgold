@@ -680,7 +680,7 @@ function abilityHtml(i){
   }
   rows+=hid.length?hid.map(function(aid,k){return row(aid,"隱藏",true,2+k)}).join("")
     :"<div class='ab-row is-hidden'><span class='ab-kind'>隱藏</span><span class='ab-none'>— 沒有隱藏特性</span></div>";
-  return "<div class='sec ability-sec'><div class='sec-head'>特性<span class='hint'>點名稱看效果</span></div>"
+  return "<div class='sec ability-sec'><div class='sec-head'>特性</div>"
     +"<div class='ab-list'>"+rows+"</div></div>";
 }
 function evoSlot(i,list,side,placeholder,notes){
@@ -703,7 +703,7 @@ function evoSlot(i,list,side,placeholder,notes){
         +"<div class='evo-main'><div class='evo-name'>"+name+"</div>"
         +"<div class='evo-cond' title='"+esc(e[1])+"'>"+cond+"</div></div>"
         +"<button type='button' class='evo-info' data-ci='"+i+"' data-side='"+side+"' data-pos='"+pos
-        +"' aria-expanded='false' aria-controls='evo-"+i+"-"+side+"-"+pos+"' title='進化條件詳情（英文原文與備註）' aria-label='進化條件詳情'>ⓘ</button></div>";
+        +"' aria-expanded='false' aria-controls='evo-"+i+"-"+side+"-"+pos+"' aria-label='進化條件詳情'>ⓘ</button></div>";
     }).join("");
   }
   if(notes&&notes.length)body+=notes.map(function(n){return "<div class='evo-note'>"+esc(n)+"</div>"}).join("");
@@ -830,24 +830,42 @@ function gotoPokemon(idx){
   });
 }
 /* Effect sheet: floats over the card near the tapped row, so the aligned
-   columns underneath never shift. One sheet at a time. */
-var popBtn=null,popEl=null;
+   columns underneath never shift. One sheet at a time. The ⓘ evolution
+   button also previews it on mouse hover; clicking pins it open. */
+var popBtn=null,popEl=null,popPinned=false,hoverCloseTimer=null,hoverOpenTimer=null;
 function closePop(refocus){
+  clearTimeout(hoverCloseTimer);clearTimeout(hoverOpenTimer);
+  hoverCloseTimer=hoverOpenTimer=null;
   if(popEl)popEl.remove();
   if(popBtn){popBtn.setAttribute("aria-expanded","false");if(refocus)popBtn.focus()}
-  popEl=null;popBtn=null;
+  popEl=null;popBtn=null;popPinned=false;
 }
-function openPop(btn,titleHtml,bodyHtml){
-  if(popBtn===btn){closePop(false);return}
+function cancelHoverClose(){clearTimeout(hoverCloseTimer);hoverCloseTimer=null}
+function scheduleHoverClose(){
+  if(!popEl||popPinned)return;
+  cancelHoverClose();
+  hoverCloseTimer=setTimeout(function(){if(!popPinned)closePop(false)},220);
+}
+function openPop(btn,titleHtml,bodyHtml,pin){
+  clearTimeout(hoverOpenTimer);hoverOpenTimer=null;
+  if(popBtn===btn&&popEl){
+    cancelHoverClose();
+    if(pin){
+      if(popPinned){closePop(false);return}
+      popPinned=true;
+      var closeBtn=popEl.querySelector(".fx-pop-close");if(closeBtn)closeBtn.focus();
+    }
+    return;
+  }
   closePop(false);
   var card=btn.closest(".card");if(!card)return;
   var pop=document.createElement("div");
   pop.className="fx-pop";pop.id=btn.getAttribute("aria-controls");
-  pop.setAttribute("role","dialog");pop.setAttribute("aria-label",btn.getAttribute("title")||"效果說明");
+  pop.setAttribute("role","dialog");pop.setAttribute("aria-label",btn.getAttribute("title")||btn.getAttribute("aria-label")||"效果說明");
   pop.innerHTML="<div class='fx-pop-head'><div class='fx-pop-title'>"+titleHtml+"</div>"
     +"<button type='button' class='fx-pop-close' aria-label='關閉效果說明'>✕</button></div>"+bodyHtml;
   card.appendChild(pop);
-  popBtn=btn;popEl=pop;
+  popBtn=btn;popEl=pop;popPinned=!!pin;
   btn.setAttribute("aria-expanded","true");
   var cardRect=card.getBoundingClientRect(),btnRect=btn.getBoundingClientRect();
   var minTop=8,tb=document.getElementById("toolbar");
@@ -859,7 +877,13 @@ function openPop(btn,titleHtml,bodyHtml){
   var top=vpTop-cardRect.top;
   var maxTop=cardRect.height-pop.offsetHeight-6;
   pop.style.top=Math.max(6,Math.min(top,Math.max(6,maxTop)))+"px";
-  pop.querySelector(".fx-pop-close").focus();
+  if(pin)pop.querySelector(".fx-pop-close").focus();
+}
+function showEvoPop(info,pin){
+  var i2=+info.getAttribute("data-ci"),side=+info.getAttribute("data-side"),pos=+info.getAttribute("data-pos");
+  var ev=EVO[i2][side][pos],d2=ev&&ev[0]>=0?DATA[ev[0]]:null;
+  openPop(info,(side===0?"由 ":"進化成 ")+esc(d2?d2[1]:(ev?ev[5]||"":""))
+    +(d2?"<span class='en'>"+esc(d2[3])+"</span>":""),evoFxHtml(i2,side,pos),pin);
 }
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&popEl)closePop(true);
@@ -873,26 +897,54 @@ sectionsEl.addEventListener("click",function(e){
   var col=e.target.closest(".collapse-btn");
   if(col){closePop(false);var ci=+col.getAttribute("data-idx");setOpen(ci,false);refreshExpandBtn();return}
   var info=e.target.closest(".evo-info");
-  if(info){
-    var i2=+info.getAttribute("data-ci"),side=+info.getAttribute("data-side"),pos=+info.getAttribute("data-pos");
-    var ev=EVO[i2][side][pos],d2=ev&&ev[0]>=0?DATA[ev[0]]:null;
-    openPop(info,(side===0?"由 ":"進化成 ")+esc(d2?d2[1]:(ev?ev[5]||"":""))
-      +(d2?"<span class='en'>"+esc(d2[3])+"</span>":""),evoFxHtml(i2,side,pos));
-    return;
-  }
+  if(info){showEvoPop(info,true);return}
   var btn=e.target.closest(".mv-row,[data-aid]");
   if(!btn)return;
   if(btn.hasAttribute("data-mid")){
     var m=MOVES[btn.getAttribute("data-mid")];
     openPop(btn,esc(m[0])+"<span class='en'>"+esc(m[1])+"</span>",
-      moveFxHtml(btn.getAttribute("data-mid"),btn.getAttribute("data-kind")));
+      moveFxHtml(btn.getAttribute("data-mid"),btn.getAttribute("data-kind")),true);
   }else{
     var a=ABILITIES[btn.getAttribute("data-aid")];
     var badge=a[4]===1?"<span class='ab-badge'>起源心金變更</span>"
       :a[4]===2?"<span class='ab-badge new'>起源心金新增</span>":"";
     openPop(btn,esc(a[0])+badge+"<span class='en'>"+esc(a[1])+"</span>",
-      abilityFxHtml(btn.getAttribute("data-aid")));
+      abilityFxHtml(btn.getAttribute("data-aid")),true);
   }
+});
+var hoverMq=window.matchMedia("(hover:hover) and (pointer:fine)");
+function hoverPointer(e){return hoverMq.matches&&(!e.pointerType||e.pointerType==="mouse"||e.pointerType==="pen")}
+sectionsEl.addEventListener("pointerover",function(e){
+  if(!hoverPointer(e)||!e.target.closest)return;
+  var info=e.target.closest(".evo-info");
+  if(info){
+    cancelHoverClose();
+    if(popBtn===info&&popEl)return;
+    clearTimeout(hoverOpenTimer);
+    hoverOpenTimer=setTimeout(function(){
+      hoverOpenTimer=null;
+      if(info.isConnected)showEvoPop(info,false);
+    },90);
+    return;
+  }
+  if(e.target.closest(".fx-pop")){
+    cancelHoverClose();
+    clearTimeout(hoverOpenTimer);hoverOpenTimer=null;
+  }
+});
+sectionsEl.addEventListener("pointerout",function(e){
+  if(!hoverPointer(e)||!e.target.closest)return;
+  var info=e.target.closest(".evo-info"),pop=e.target.closest(".fx-pop");
+  if(!info&&!pop)return;
+  var rt=e.relatedTarget;
+  if(rt&&rt.closest){
+    if(info&&info.contains(rt))return;
+    if(pop&&pop.contains(rt))return;
+    if(rt.closest(".fx-pop")){cancelHoverClose();return}
+    if(popBtn&&rt.closest(".evo-info")===popBtn){cancelHoverClose();return}
+  }
+  clearTimeout(hoverOpenTimer);hoverOpenTimer=null;
+  scheduleHoverClose();
 });
 /* Same-kind move columns scroll together across expanded cards, so rows
    stay aligned while comparing an evolution line. */
