@@ -712,8 +712,8 @@ function evoSlot(i,list,side,placeholder,notes){
 function evoHtml(i){
   var ev=EVO[i],from=ev[0],to=ev[1],notes=ev[2]||[];
   var fromPh=to.length?"— 進化鏈起點":"— 沒有進化關係";
-  var toPh=from.length?"— 已是最終階段":"— 沒有進化關係";
-  return "<div class='sec evo-sec'><div class='sec-head'>進化<span class='hint'>點名稱跳過去 · ⓘ 看條件</span></div>"
+  var toPh=from.length?"— 進化鏈終點":"— 沒有進化關係";
+  return "<div class='sec evo-sec'><div class='sec-head'>進化</div>"
     +evoSlot(i,from,0,fromPh,null)+evoSlot(i,to,1,toPh,notes)+"</div>";
 }
 function evoFxHtml(i,side,pos){
