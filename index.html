@@ -79,7 +79,7 @@ section.gen>h2 .range{font-size:13px;color:var(--muted);font-weight:400}
 .card-chev{margin-left:auto;color:var(--muted);font-size:13px;line-height:1;transition:transform .18s}
 .card.open .card-chev{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.card-chev{transition:none}}
-.detail{height:1524px;overflow:hidden;border-top:1px solid var(--line);padding:8px;font-size:13px;line-height:1.5}
+.detail{height:1504px;overflow:hidden;border-top:1px solid var(--line);padding:8px;font-size:13px;line-height:1.5}
 .card .pic{height:92px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--t) 26%,transparent),color-mix(in srgb,var(--t) 8%,transparent) 72%)}
 .sprite{--s:80px;width:var(--s);height:var(--s);flex:none;background-repeat:no-repeat;
@@ -168,7 +168,7 @@ body.tb-collapsed #toolbarToggle{display:block}
   .card-flag{background:#45201b;color:#ffb0a3}.card-flag.unk{background:#453a16;color:#f2d488}
 }
 /* evolution: one fixed slot for "from", one for "to" */
-.evo-sec{height:82px}
+.evo-sec{height:62px}
 .evo-slot{height:31px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain}
 .evo-row{height:31px;display:grid;grid-template-columns:18px 26px minmax(0,1fr) 20px;gap:4px;align-items:center;
   border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
@@ -546,7 +546,7 @@ $("viewBtn").addEventListener("click",function(){
    one card column wide. Every section has a fixed height and every move
    row shares the same field columns, so cards in an evolution line line
    up row by row. Overflowing lists scroll inside their own box. */
-var DETAIL_H=1524;
+var DETAIL_H=1504;
 /* DIFF[i]: what the pre-evolution(s) already had, for marking new moves
    and changed learn levels. Null when there is no pre-evolution. */
 var DIFF=DATA.map(function(d,i){
@@ -713,7 +713,7 @@ function evoHtml(i){
   var ev=EVO[i],from=ev[0],to=ev[1],notes=ev[2]||[];
   var fromPh=to.length?"— 進化鏈起點":"— 沒有進化關係";
   var toPh=from.length?"— 進化鏈終點":"— 沒有進化關係";
-  return "<div class='sec evo-sec'><div class='sec-head'>進化</div>"
+  return "<div class='sec evo-sec'>"
     +evoSlot(i,from,0,fromPh,null)+evoSlot(i,to,1,toPh,notes)+"</div>";
 }
 function evoFxHtml(i,side,pos){
