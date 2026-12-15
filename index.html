@@ -62,9 +62,19 @@ select{min-height:44px;border:1px solid var(--line);border-radius:12px;backgroun
 section.gen{margin-top:26px}
 section.gen>h2{font-size:20px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 section.gen>h2 .range{font-size:13px;color:var(--muted);font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;text-align:left;box-shadow:var(--shadow);width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:12px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);width:100%;overflow:hidden;
+  content-visibility:auto;contain-intrinsic-size:auto 214px}
 .card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.card.open{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));contain-intrinsic-size:auto 4200px}
+.card.flash{outline:2px solid var(--accent);outline-offset:2px}
+.card-head{display:block;width:100%;background:none;border:0;padding:12px 12px 14px;text-align:left}
+.card-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.card-chev{margin-left:auto;color:var(--muted);font-size:13px;line-height:1;transition:transform .18s}
+.card.open .card-chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.card-chev{transition:none}}
+/* expanded detail stays one card (image) column wide, inline in the page */
+.detail{border-top:1px solid var(--line);padding:12px 12px 14px;font-size:13.5px;line-height:1.6}
 .card .pic{height:92px;border-radius:12px;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--t) 26%,transparent),color-mix(in srgb,var(--t) 8%,transparent) 72%)}
 .sprite{--s:80px;width:var(--s);height:var(--s);flex:none;background-repeat:no-repeat;
@@ -77,12 +87,15 @@ body.shiny .sprite{background-image:var(--sheet-shiny)}
 .card .no{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-top:10px}
 .card .zh{font-size:16.5px;font-weight:700;line-height:1.3;margin-top:1px;word-break:break-word}
 .card .alt{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px;word-break:break-word}
-.types{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.types{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .tpill{font-size:12px;font-weight:600;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .tpill.light{color:#3a3205;text-shadow:none}
 /* list view */
 body.list .grid{grid-template-columns:1fr;gap:8px}
-body.list .card{display:flex;align-items:center;gap:14px;padding:8px 14px}
+body.list .card{contain-intrinsic-size:auto 78px}
+body.list .card.open{contain-intrinsic-size:auto 4300px}
+body.list .card-head{display:flex;align-items:center;gap:14px;padding:8px 14px}
+body.list .detail{width:min(188px,100%);margin-left:14px}
 body.list .card .pic{height:60px;width:60px;flex:none}
 body.list .sprite{--s:56px}
 body.list .card .no{margin-top:0}
@@ -97,132 +110,124 @@ body.list .types{margin-top:0;flex:none}
 .empty{display:none;text-align:center;color:var(--muted);padding:56px 16px;font-size:16px;line-height:1.7}
 footer{margin-top:44px;color:var(--muted);font-size:13.5px;line-height:1.8;border-top:1px solid var(--line);padding-top:18px}
 footer a{color:var(--navy)}
-/* modal */
-.overlay{position:fixed;inset:0;background:rgba(10,14,20,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
-.overlay.open{display:flex}
-.sheet{background:var(--surface);width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-@media (min-width:640px){.overlay{align-items:center;padding:20px}.sheet{border-radius:22px}}
-.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.sheet .no{color:var(--muted);font-variant-numeric:tabular-nums}
-.sheet h3{margin:2px 0 0;font-size:26px;line-height:1.25}
-.sheet .alt{color:var(--muted);margin-top:4px;line-height:1.6}
-.x{width:40px;height:40px;flex:none;border:1px solid var(--line);background:var(--surface2);border-radius:50%;font-size:17px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
-.duo figure{margin:0;text-align:center;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--t) 24%,transparent),color-mix(in srgb,var(--t) 7%,transparent) 74%);border-radius:16px;padding:16px 8px 10px}
-.duo .sprite{--s:128px;margin:0 auto}
-.duo figcaption{color:var(--muted);font-size:13px;margin-top:8px}
-.kv{display:grid;grid-template-columns:84px 1fr;gap:8px 14px;margin:16px 0;font-size:15px;line-height:1.6}
+/* inline detail contents, sized for the one-column width */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
+.duo figure{margin:0;text-align:center;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--t) 24%,transparent),color-mix(in srgb,var(--t) 7%,transparent) 74%);border-radius:12px;padding:10px 4px 8px}
+.duo .sprite{--s:64px;margin:0 auto}
+.duo figcaption{color:var(--muted);font-size:12px;margin-top:5px}
+.kv{display:grid;grid-template-columns:40px 1fr;gap:6px 10px;margin:12px 0 2px;font-size:13.5px;line-height:1.6}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0}
-.sheet .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.sheet .actions .btn{text-decoration:none}
-.sheet .actions .spacer{flex:1}
+.detail .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.detail .actions .btn{text-decoration:none;flex:1;justify-content:center;padding:0 8px;font-size:14px}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);
   background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14.5px;z-index:60;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 [hidden]{display:none!important}
 /* Origin HeartGold 4.0.3 learnsets */
-.sheet{width:min(780px,100%)}
-.move-sec{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.move-sec h4{margin:0;font-size:18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.move-sec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.move-sec h4{margin:0;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .ohg-badge{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;background:#e3f2e6;color:#176b2d}
 .ohg-badge.no{background:#fbe7e4;color:#9c2b1d}
 .ohg-badge.unk{background:#fdf0d3;color:#7a5a08}
 @media (prefers-color-scheme:dark){
   .ohg-badge{background:#173a22;color:#8fd6a2}.ohg-badge.no{background:#45201b;color:#ffb0a3}.ohg-badge.unk{background:#453a16;color:#f2d488}
 }
-.ohg-note{color:var(--muted);font-size:13.5px;line-height:1.65;margin:8px 0 0}
-.move-sec h5{margin:18px 0 6px;font-size:15px}
-.move-sec h5 .n{color:var(--muted);font-weight:400;font-size:13px;margin-left:5px}
-table.moves{width:100%;border-collapse:collapse;font-size:14px}
-table.moves th{color:var(--muted);font-weight:500;font-size:12.5px;text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-table.moves td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
-table.moves tr:last-child td{border-bottom:0}
-table.moves td.lv{color:var(--muted);white-space:nowrap;width:52px;font-variant-numeric:tabular-nums}
-table.moves td.mv{font-weight:600;line-height:1.35}
-table.moves td.mv .en{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px;white-space:nowrap}
-table.moves td.cat{white-space:nowrap;width:42px}
-table.moves th.num,table.moves td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:96px}
-table.moves .tpill{white-space:nowrap}
-.ohg-empty{color:var(--muted);font-size:14px;margin:6px 0 0}
+.ohg-note{color:var(--muted);font-size:12px;line-height:1.6;margin:7px 0 0}
+.move-sec h5{margin:14px 0 4px;font-size:13.5px}
+.move-sec h5 .n{color:var(--muted);font-weight:400;font-size:12px;margin-left:5px}
+/* each move is two lines: level + name, then type / category / numbers */
+.moves{margin-top:2px}
+.mv-row{padding:5px 0;border-bottom:1px solid var(--line)}
+.mv-row:last-child{border-bottom:0}
+.mv-row .mv-toggle{display:flex;width:100%;align-items:baseline;flex-wrap:wrap}
+.mv-row .mv-toggle i{font-style:normal;font-weight:400;color:var(--muted);font-size:12.5px;min-width:42px;font-variant-numeric:tabular-nums}
+.mv-row .mv-toggle em{font-style:normal;font-weight:400;color:var(--muted);font-size:11.5px}
+.mv-row .mv-toggle::after{content:"▸";margin-left:auto;color:var(--muted);font-size:11px;transition:transform .18s}
+.mv-row .mv-toggle[aria-expanded="true"]::after{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.mv-row .mv-toggle::after{transition:none}}
+.mv-meta{display:flex;align-items:center;gap:6px;margin:3px 0 0;color:var(--muted);font-size:12.5px}
+.mv-meta .tpill{white-space:nowrap;font-size:11px;padding:1px 8px}
+.mv-meta b{margin-left:auto;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tpill.c0{background:#A8A77A}.tpill.c1{background:#EE8130}.tpill.c2{background:#6390F0}.tpill.c3{background:#F7D02C}
+.tpill.c4{background:#7AC74C}.tpill.c5{background:#5FB8B5}.tpill.c6{background:#C22E28}.tpill.c7{background:#A33EA1}
+.tpill.c8{background:#D9B45B}.tpill.c9{background:#8E7CE8}.tpill.c10{background:#F95587}.tpill.c11{background:#93A512}
+.tpill.c12{background:#B6A136}.tpill.c13{background:#735797}.tpill.c14{background:#6F35FC}.tpill.c15{background:#705746}
+.tpill.c16{background:#8E9BB5}.tpill.c17{background:#D685AD}
+.ohg-empty{color:var(--muted);font-size:12.5px;margin:6px 0 0}
 .mv-toggle{border:0;background:none;padding:2px 0;margin:0;text-align:left;font-weight:600;line-height:1.35;color:inherit;display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .mv-toggle:hover{color:var(--accent)}
 .mv-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .mv-toggle .chev{color:var(--muted);font-size:11px;flex:none;transition:transform .18s}
 .mv-toggle[aria-expanded="true"] .chev{transform:rotate(90deg)}
-table.moves tr.mv-detail td{background:var(--surface2);padding:10px 12px 12px}
-.fx-zh{font-size:14.5px;line-height:1.7}
-.fx-en{color:var(--muted);font-size:13px;line-height:1.6;margin-top:5px}
+.mv-detail{background:var(--surface2);padding:9px 10px 10px;border-radius:10px;margin:6px 0 2px}
+.fx-zh{font-size:13.5px;line-height:1.65}
+.fx-en{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:5px}
 .fx-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.fx-meta span{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12.5px;color:var(--ink)}
-.fx-changes{margin-top:9px;font-size:13px;line-height:1.65}
+.fx-meta span{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:11.5px;color:var(--ink)}
+.fx-changes{margin-top:9px;font-size:12.5px;line-height:1.6}
 .fx-changes b{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.mv-toggle .chev{transition:none}}
 /* base stats + move tutors */
-.stat-sec{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.stat-sec h4{margin:0;font-size:18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.stat-grid{display:grid;grid-template-columns:1fr;gap:8px 30px;margin-top:13px}
-@media (min-width:620px){.stat-grid{grid-template-columns:1fr 1fr}}
-.stat-row{display:grid;grid-template-columns:42px 34px 1fr auto;align-items:center;gap:9px;font-size:14.5px}
+.stat-sec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.stat-sec h4{margin:0;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.stat-grid{display:grid;grid-template-columns:1fr;gap:7px;margin-top:11px}
+.stat-row{display:grid;grid-template-columns:34px 30px 1fr;align-items:center;column-gap:8px;row-gap:0;font-size:13.5px}
 .stat-row .sn{color:var(--muted)}
 .stat-row .sv{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .stat-bar{height:9px;border-radius:99px;background:var(--chip);overflow:hidden}
 .stat-bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
-.stat-row .so{color:var(--muted);font-size:12px;white-space:nowrap;min-width:52px}
-table.moves tr.tutor-loc td{background:var(--surface2);padding:8px 10px 9px;font-size:13.5px;line-height:1.65}
+.stat-row .so{grid-column:2/4;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tutor-loc{background:var(--surface2);padding:7px 9px 8px;font-size:12.5px;line-height:1.6;border-radius:10px;margin:5px 0 2px}
 .tutor-loc .where{font-weight:600}
 .tutor-loc .quest{color:var(--muted);font-size:12.5px;margin-top:2px}
 /* abilities */
-.ability-sec{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.ability-sec h4{margin:0;font-size:18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.ab-list{margin-top:8px}
-.ab-row{display:grid;grid-template-columns:84px 1fr;gap:6px 14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
+.ability-sec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.ability-sec h4{margin:0;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ab-list{margin-top:6px}
+.ab-row{display:grid;grid-template-columns:1fr;gap:1px;padding:7px 0;border-bottom:1px solid var(--line);align-items:start}
 .ab-row:last-child{border-bottom:0}
-.ab-kind{color:var(--muted);font-size:13.5px;padding-top:3px;white-space:nowrap}
+.ab-kind{color:var(--muted);font-size:12px;white-space:nowrap}
 .ab-row.is-hidden .ab-kind{color:var(--accent);font-weight:600}
-.ab-name{font-size:15.5px}
+.ab-name{font-size:14.5px}
 .ab-name .en{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:6px}
 .ab-badge{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;background:#fdf0d3;color:#7a5a08;white-space:nowrap}
 .ab-badge.new{background:#e7e2fb;color:#4b3a9e}
 @media (prefers-color-scheme:dark){.ab-badge{background:#453a16;color:#f2d488}.ab-badge.new{background:#2e2752;color:#c4b8ff}}
-.ab-detail{background:var(--surface2);border-radius:12px;padding:10px 12px 12px;margin:8px 0 4px}
-.ab-power{margin-top:9px;font-size:14px;line-height:1.65}
+.ab-detail{background:var(--surface2);border-radius:10px;padding:9px 10px 10px;margin:7px 0 3px}
+.ab-power{margin-top:9px;font-size:13px;line-height:1.6}
 .ab-power b{color:var(--accent)}
-.ab-src{margin-top:9px;font-size:13px;color:var(--muted);line-height:1.65}
+.ab-src{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.6}
 .ab-src a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
 .ab-none{color:var(--muted);font-size:14px;padding-top:3px}
-@media (max-width:560px){.ab-row{grid-template-columns:72px 1fr}}
 /* evolution */
-.evo-sec{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.evo-sec h4{margin:0;font-size:18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.evo-sec h5{margin:16px 0 2px;font-size:15px}
+.evo-sec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.evo-sec h4{margin:0;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.evo-sec h5{margin:13px 0 2px;font-size:13.5px}
 .evo-list{margin-top:4px}
-.evo-row{display:grid;grid-template-columns:52px 1fr;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.evo-row{display:grid;grid-template-columns:40px 1fr;gap:3px 9px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center}
 .evo-row:last-child{border-bottom:0}
-.evo-row .sprite{--s:48px}
-.evo-row .no-sprite{width:48px;height:48px}
-.evo-name{font-size:15.5px;font-weight:600;line-height:1.4}
+.evo-row .sprite{--s:40px}
+.evo-row .no-sprite{width:40px;height:40px}
+.evo-name{font-size:14.5px;font-weight:600;line-height:1.4}
 .evo-name .en{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:6px}
 button.evo-link{border:0;background:none;padding:2px 0;margin:0;text-align:left;font:inherit;font-weight:600;color:inherit;display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 button.evo-link:hover{color:var(--accent)}
 button.evo-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.evo-cond{font-size:14.5px;line-height:1.65;margin-top:1px}
+.evo-cond{font-size:13.5px;line-height:1.6;margin-top:1px}
 .evo-cond b{font-variant-numeric:tabular-nums}
 .evo-row.never .evo-cond{color:var(--muted)}
-.evo-how{color:var(--muted);font-size:12.5px;line-height:1.55}
-.evo-extra{font-size:13px;line-height:1.65;margin-top:3px}
+.evo-how{color:var(--muted);font-size:11.5px;line-height:1.55}
+.evo-extra{font-size:12.5px;line-height:1.6;margin-top:3px}
 .evo-extra b{color:var(--accent)}
 .evo-badge{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;background:#fdf0d3;color:#7a5a08;white-space:nowrap}
 .evo-badge.new{background:#e7e2fb;color:#4b3a9e}
 .evo-badge.never{background:#fbe7e4;color:#9c2b1d}
 @media (prefers-color-scheme:dark){.evo-badge{background:#453a16;color:#f2d488}.evo-badge.new{background:#2e2752;color:#c4b8ff}.evo-badge.never{background:#45201b;color:#ffb0a3}}
 @media (max-width:560px){
-  table.moves{font-size:13px}
-  table.moves th,table.moves td{padding:5px 4px}
-  table.moves td.lv{width:44px}
-  table.moves td.mv .en{display:block;margin-left:0;white-space:normal}
-  table.moves td.cat{width:34px}
-  table.moves th.num,table.moves td.num{width:78px}
+  .detail{padding:11px 10px 12px}
+  .card-head{padding:10px 10px 12px}
+  body.list .card-head{padding:8px 12px}
 }
 </style>
 <script src="sprites-normal-1.js"></script>
@@ -249,7 +254,7 @@ if(css){var st=document.createElement("style");st.textContent=css;document.head.
 <div class="wrap">
 <header>
   <h1><span class="ball" aria-hidden="true"></span>全國圖鑑寶可夢列表</h1>
-  <p class="sub">按全國圖鑑編號排列，含地區型態。點任一隻可看<b>起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式與教授地點</b>，再點特性或招式名稱可展開效果。資料與圖片都已打包在這一頁裡，<b>開啟後斷網也能查</b>；也可以下載成單一 HTML 檔，存到手機或電腦離線打開。</p>
+  <p class="sub">按全國圖鑑編號排列，含地區型態。點任一隻會<b>直接在卡片裡展開</b>起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式與教授地點，說明寬度固定為一張圖片欄寬；按工具列的「一鍵全開」可把目前顯示的全部展開，像翻傳統秘技一樣連續往下瀏覽。再點特性或招式名稱可展開效果。資料與圖片都已打包在這一頁裡，<b>開啟後斷網也能查</b>；也可以下載成單一 HTML 檔，存到手機或電腦離線打開。</p>
   <div class="stats">
     <span class="stat"><b>1025</b>種寶可夢</span>
     <span class="stat"><b>1082</b>列（含地區型態）</span>
@@ -276,6 +281,7 @@ if(css){var st=document.createElement("style");st.textContent=css;document.head.
   <div class="row">
     <button class="btn" id="shinyBtn" aria-pressed="false">✦ 閃光圖片</button>
     <button class="btn" id="viewBtn" aria-pressed="false">☰ 列表模式</button>
+    <button class="btn" id="expandBtn" aria-pressed="false">▾ 一鍵全開</button>
     <button class="btn" id="resetBtn">重設篩選</button>
     <button class="btn primary" id="dlBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
@@ -289,13 +295,10 @@ if(css){var st=document.createElement("style");st.textContent=css;document.head.
 <div class="empty" id="empty">找不到符合的寶可夢。<br>換個關鍵字，或按「重設篩選」看看。</div>
 
 <footer>
-  資料與小圖來源：<a href="https://wiki.52poke.com/zh-hant/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E5%88%97%E8%A1%A8%EF%BC%88%E6%8C%89%E5%85%A8%E5%9B%BD%E5%9B%BE%E9%89%B4%E7%BC%96%E5%8F%B7%EF%BC%89" target="_blank" rel="noopener">神奇寶貝百科「寶可夢列表（按全國圖鑑編號）」</a>，於 2026-12-14 抓取打包。點任一隻可看一般／閃光圖對照，以及起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式；詳情頁的百科連結需要網路，其餘功能離線可用。招式表來源：<a href="https://originheartgold.github.io/pokemon/" target="_blank" rel="noopener">Origin HeartGold English 圖鑑</a>（資料讀自起源心金 4.0.3／英文版 v1.0.0-rc8 的遊戲資料，於 2026-12-14 抓取打包），招式中文名與中文效果說明對照<a href="https://wiki.52poke.com/zh-hant/%E6%8B%9B%E5%BC%8F%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「招式列表」</a>；展開招式後附的英文效果、優先度、目標與「起源心金變更」來自 <a href="https://originheartgold.github.io/moves/" target="_blank" rel="noopener">Origin HeartGold English 招式圖鑑</a>，中英文說明有差異時以英文與變更欄為準。種族值、教授招式與教授地點同樣來自該圖鑑（圖鑑列表、<a href="https://originheartgold.github.io/tutors/" target="_blank" rel="noopener">教授招式總表</a>與<a href="https://originheartgold.github.io/stat-changes/" target="_blank" rel="noopener">種族值變更頁</a>，於 2026-12-14 抓取打包）；教授地點的中文為對照譯名，括號內為來源英文原名，費用與任務條件照來源列出。教授招式以種族計算，地區型態與原種相同；爆炸烈焰／瘋狂植物／加農水炮（僅各世代御三家的最終進化型）與衝浪（僅皮卡丘）依來源任務說明補入各隻的教授表；「頭錘」教授在 25 號道路（免費），但來源未公布完整可學名單，故未列入各隻的教授表。特性（一般／隱藏）與英文效果來自該圖鑑的<a href="https://originheartgold.github.io/abilities/" target="_blank" rel="noopener">特性圖鑑</a>與寶可夢列表，於 2026-12-15 抓取打包；特性中文名與原版中文說明對照<a href="https://wiki.52poke.com/zh-hant/%E7%89%B9%E6%80%A7%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「特性列表」</a>，起源心金改過或新增的特性，中文效果為依來源英文效果所作的譯文，新增特性的中文名亦為譯名（「超級日光」「火焰鬃毛」「龍皮膚」為官方中文名），中英文有差異時以英文為準；「月光守護者」在遊戲內沒有名稱，為來源所記的別稱。進化等級與條件同樣來自該圖鑑，於 2026-12-15 抓取打包；道具中文名為官方譯名，條件中文為依來源英文所作的譯文並附英文原文，標「起源心金新增」的是原版心金沒有的進化路線，標「起源心金變更」的附原版方式對照，標「4.0.3 無法進化」的是所需道具無法取得或該方式在本作無效；超極巨化型態不是進化階段，未列入進化表。未在 4.0.3 登場的寶可夢，進化、特性、種族值與招式表為遊戲資料中為它設定的內容，正常遊玩無法取得。特性展開後的「數值效果」於 2026-12-15 補上並全面擴充，共 224 種特性（原威力／傷害／命中倍率 100 種，本次新增 124 種、擴充 7 種）：除威力／傷害／命中百分比外，也寫明速度倍率、攻擊／防禦／特攻／特防／速度等能力階級升降與換算（+1階＝1.5倍／+50%、+2階＝2倍／+100%、−1階≈0.67倍／約−33%）、HP回復或損失比例（分數同時換算百分比）、接觸或觸發機率、要害率階級與機率、反傷比例、重量倍率與優先度。數值以起源心金 4.0.3 官方特性頁為優先（標「起源心金數值」）；起源心金未變更者沿用神奇寶貝百科原版數值並註明；起源心金有變更但來源未公布幅度者標明未確認，不臆測數字。每個特性下方都附起源心金特性頁與（原版有的）神奇寶貝百科特性頁超連結，可點開核對。來源未公布而標未確認的項目：「火焰皮膚」的威力提升幅度、「飛毛腿」速度與攻擊的提升幅度、「戰鬥盔甲」新增反傷的比例、「水幕」水流環回復是否成立、「孢子」50%總機率中三種狀態的分配、「超級日光」晴天倍率的套用細節，以及「腐蝕」與另一屬性的疊加方式。寶可夢相關圖像版權屬任天堂／Creatures／GAME FREAK。
+  資料與小圖來源：<a href="https://wiki.52poke.com/zh-hant/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E5%88%97%E8%A1%A8%EF%BC%88%E6%8C%89%E5%85%A8%E5%9B%BD%E5%9B%BE%E9%89%B4%E7%BC%96%E5%8F%B7%EF%BC%89" target="_blank" rel="noopener">神奇寶貝百科「寶可夢列表（按全國圖鑑編號）」</a>，於 2026-12-14 抓取打包。點任一隻會在卡片裡展開一般／閃光圖對照，以及起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式；展開內容裡的百科連結需要網路，其餘功能離線可用。招式表來源：<a href="https://originheartgold.github.io/pokemon/" target="_blank" rel="noopener">Origin HeartGold English 圖鑑</a>（資料讀自起源心金 4.0.3／英文版 v1.0.0-rc8 的遊戲資料，於 2026-12-14 抓取打包），招式中文名與中文效果說明對照<a href="https://wiki.52poke.com/zh-hant/%E6%8B%9B%E5%BC%8F%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「招式列表」</a>；展開招式後附的英文效果、優先度、目標與「起源心金變更」來自 <a href="https://originheartgold.github.io/moves/" target="_blank" rel="noopener">Origin HeartGold English 招式圖鑑</a>，中英文說明有差異時以英文與變更欄為準。種族值、教授招式與教授地點同樣來自該圖鑑（圖鑑列表、<a href="https://originheartgold.github.io/tutors/" target="_blank" rel="noopener">教授招式總表</a>與<a href="https://originheartgold.github.io/stat-changes/" target="_blank" rel="noopener">種族值變更頁</a>，於 2026-12-14 抓取打包）；教授地點的中文為對照譯名，括號內為來源英文原名，費用與任務條件照來源列出。教授招式以種族計算，地區型態與原種相同；爆炸烈焰／瘋狂植物／加農水炮（僅各世代御三家的最終進化型）與衝浪（僅皮卡丘）依來源任務說明補入各隻的教授表；「頭錘」教授在 25 號道路（免費），但來源未公布完整可學名單，故未列入各隻的教授表。特性（一般／隱藏）與英文效果來自該圖鑑的<a href="https://originheartgold.github.io/abilities/" target="_blank" rel="noopener">特性圖鑑</a>與寶可夢列表，於 2026-12-15 抓取打包；特性中文名與原版中文說明對照<a href="https://wiki.52poke.com/zh-hant/%E7%89%B9%E6%80%A7%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「特性列表」</a>，起源心金改過或新增的特性，中文效果為依來源英文效果所作的譯文，新增特性的中文名亦為譯名（「超級日光」「火焰鬃毛」「龍皮膚」為官方中文名），中英文有差異時以英文為準；「月光守護者」在遊戲內沒有名稱，為來源所記的別稱。進化等級與條件同樣來自該圖鑑，於 2026-12-15 抓取打包；道具中文名為官方譯名，條件中文為依來源英文所作的譯文並附英文原文，標「起源心金新增」的是原版心金沒有的進化路線，標「起源心金變更」的附原版方式對照，標「4.0.3 無法進化」的是所需道具無法取得或該方式在本作無效；超極巨化型態不是進化階段，未列入進化表。未在 4.0.3 登場的寶可夢，進化、特性、種族值與招式表為遊戲資料中為它設定的內容，正常遊玩無法取得。特性展開後的「數值效果」於 2026-12-15 補上並全面擴充，共 224 種特性（原威力／傷害／命中倍率 100 種，本次新增 124 種、擴充 7 種）：除威力／傷害／命中百分比外，也寫明速度倍率、攻擊／防禦／特攻／特防／速度等能力階級升降與換算（+1階＝1.5倍／+50%、+2階＝2倍／+100%、−1階≈0.67倍／約−33%）、HP回復或損失比例（分數同時換算百分比）、接觸或觸發機率、要害率階級與機率、反傷比例、重量倍率與優先度。數值以起源心金 4.0.3 官方特性頁為優先（標「起源心金數值」）；起源心金未變更者沿用神奇寶貝百科原版數值並註明；起源心金有變更但來源未公布幅度者標明未確認，不臆測數字。每個特性下方都附起源心金特性頁與（原版有的）神奇寶貝百科特性頁超連結，可點開核對。來源未公布而標未確認的項目：「火焰皮膚」的威力提升幅度、「飛毛腿」速度與攻擊的提升幅度、「戰鬥盔甲」新增反傷的比例、「水幕」水流環回復是否成立、「孢子」50%總機率中三種狀態的分配、「超級日光」晴天倍率的套用細節，以及「腐蝕」與另一屬性的疊加方式。寶可夢相關圖像版權屬任天堂／Creatures／GAME FREAK。
 </footer>
 </div>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mZh">
-  <div class="sheet" id="sheet"></div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -323,6 +326,24 @@ var $=function(id){return document.getElementById(id)};
 function pad(n){return "#"+("000"+n).slice(-4)}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
+/* Expanded details are materialized only near the viewport and recycled
+   when far away, so expanding all 1082 stays light enough to scroll. */
+var hasIO="IntersectionObserver" in window;
+var buildObs=hasIO?new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var i=+e.target.getAttribute("data-i");
+    if(openState[i])buildDetail(i);
+  });
+},{rootMargin:"1400px 0px"}):null;
+var clearObs=hasIO?new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting)return;
+    var i=+e.target.getAttribute("data-i");
+    if(openState[i]&&builtState[i])recycleDetail(i);
+  });
+},{rootMargin:"6000px 0px"}):null;
+
 /* build sections + cards once */
 var sectionsEl=$("sections"), cardEls=[], secEls=[];
 GENS.forEach(function(g,gi){
@@ -330,18 +351,27 @@ GENS.forEach(function(g,gi){
   sec.innerHTML="<h2>"+g[0]+"寶可夢 <span class='range'>"+g[1]+"</span></h2><div class='grid'></div>";
   sectionsEl.appendChild(sec);secEls.push(sec);
 });
+var detailEls=[], headEls=[], openState=[], builtState=[];
 DATA.forEach(function(d,i){
   var types=d[4].split("/");
-  var btn=document.createElement("button");btn.className="card";btn.type="button";
-  btn.style.setProperty("--t",TYPE_COLOR[types[0]]);
-  btn.setAttribute("aria-label",pad(d[0])+" "+d[1]);
-  btn.innerHTML="<div class='pic'><div class='sprite' style='--x:"+d[7]+";--y:"+d[8]+"' role='img' aria-label='"+esc(d[1])+"'></div></div>"
+  var card=document.createElement("article");card.className="card";
+  card.style.setProperty("--t",TYPE_COLOR[types[0]]);
+  var head=document.createElement("button");head.type="button";head.className="card-head";
+  head.setAttribute("aria-expanded","false");
+  head.setAttribute("aria-controls","detail-"+i);
+  head.setAttribute("aria-label",pad(d[0])+" "+d[1]+"，展開／收合說明");
+  head.innerHTML="<div class='pic'><div class='sprite' style='--x:"+d[7]+";--y:"+d[8]+"' role='img' aria-label='"+esc(d[1])+"'></div></div>"
     +"<div class='meta'><div class='no'>"+pad(d[0])+"</div><div class='zh'>"+esc(d[1])+"</div>"
     +"<div class='alt'>"+esc(d[2])+" · "+esc(d[3])+"</div></div>"
-    +"<div class='types'>"+types.map(function(t){return "<span class='tpill"+(t==="電"?" light":"")+"' style='--c:"+TYPE_COLOR[t]+"'>"+t+"</span>"}).join("")+"</div>";
-  btn.addEventListener("click",function(){openDetail(i)});
-  secEls[d[5]-1].querySelector(".grid").appendChild(btn);
-  cardEls.push(btn);
+    +"<div class='types'>"+types.map(function(t){return "<span class='tpill"+(t==="電"?" light":"")+"' style='--c:"+TYPE_COLOR[t]+"'>"+t+"</span>"}).join("")
+    +"<span class='card-chev' aria-hidden='true'>▾</span></div>";
+  var detail=document.createElement("div");detail.className="detail";detail.id="detail-"+i;detail.hidden=true;
+  head.addEventListener("click",function(){toggleCard(i)});
+  card.appendChild(head);card.appendChild(detail);
+  secEls[d[5]-1].querySelector(".grid").appendChild(card);
+  card.setAttribute("data-i",i);
+  cardEls.push(card);detailEls.push(detail);headEls.push(head);openState.push(false);builtState.push(false);
+  if(buildObs){buildObs.observe(card);clearObs.observe(card)}
 });
 
 /* filter controls */
@@ -417,6 +447,8 @@ function apply(){
   $("empty").style.display=visibleIdx.length?"none":"block";
   var species={};visibleIdx.forEach(function(i){species[DATA[i][0]]=1});
   $("count").innerHTML="顯示 <b>"+visibleIdx.length+"</b> 列 · <b>"+Object.keys(species).length+"</b> 種寶可夢";
+  visibleIdx.forEach(function(i){if(openState[i]&&!builtState[i])pokeObserver(i)});
+  refreshExpandBtn();
 }
 var qTimer;
 $("q").addEventListener("input",function(e){
@@ -436,40 +468,29 @@ $("viewBtn").addEventListener("click",function(){
   this.textContent=on?"▦ 卡片模式":"☰ 列表模式";
 });
 
-/* detail sheet */
-function moveRows(str,kind){
+/* inline detail, one card column wide; effects built on first open */
+function moveRows(i,str,kind){
   if(!str)return "";
   return str.split(",").map(function(pair,idx){
     var kv=pair.split(":"),mid=kind==="tutor"?pair:kv[1],code=+kv[0],m=MOVES[mid];
     if(!m)return "";
     var label=kind==="tutor"?"教授":kind==="tm"?(code>200?"HM"+("0"+(code-200)).slice(-2):"TM"+("0"+code).slice(-2)):(code===0?"進化時":"Lv."+code);
-    var fxId="fx-"+kind+"-"+idx+"-"+mid;
+    var fxId="fx-"+i+"-"+kind+"-"+idx+"-"+mid;
     var t=kind==="tutor"?TUTORS[mid]:null;
-    var locRow=t?"<tr class='tutor-loc'><td colspan='5'><span class='where'>教授地點："+esc(t[0])+"（"+esc(t[1])+"）</span>"
+    var locRow=t?"<div class='tutor-loc'><span class='where'>教授地點："+esc(t[0])+"（"+esc(t[1])+"）</span>"
       +(t[2]?" · "+esc(t[2]):"")+"<br>費用："+esc(t[3])
-      +(t[4]?"<div class='quest'>任務／條件："+esc(t[4])+"</div>":"")+"</td></tr>":"";
-    var prio=(m[9]>0?"+":"")+m[9];
-    var meta="<span>優先度 "+prio+"</span>"+(m[10]?"<span>目標："+esc(m[10])+"</span>":"");
-    var changes=m[11]?"<div class='fx-changes'><b>起源心金變更</b>　"+esc(m[11])+"</div>":"";
-    return "<tr><td class='lv'>"+label+"</td>"
-      +"<td class='mv'><button type='button' class='mv-toggle' aria-expanded='false' aria-controls='"+fxId+"' title='展開／收合招式效果'>"
-      +esc(m[0])+"<span class='en'>"+esc(m[1])+"</span><span class='chev' aria-hidden='true'>▸</span></button></td>"
-      +"<td><span class='tpill"+(m[2]==="電"?" light":"")+"' style='--c:"+TYPE_COLOR[m[2]]+"'>"+m[2]+"</span></td>"
-      +"<td class='cat'>"+m[3]+"</td>"
-      +"<td class='num'>"+m[4]+" / "+m[5]+" / "+m[6]+"</td></tr>"+locRow
-      +"<tr class='mv-detail' id='"+fxId+"' hidden><td colspan='5'>"
-      +"<div class='fx-zh'>"+esc(m[7])+"</div>"
-      +"<div class='fx-en' lang='en'>"+esc(m[8])+"</div>"
-      +"<div class='fx-meta'>"+meta+"</div>"+changes
-      +"</td></tr>";
+      +(t[4]?"<div class='quest'>任務／條件："+esc(t[4])+"</div>":"")+"</div>":"";
+    return "<div class='mv-row'><button type='button' class='mv-toggle' data-mid='"+mid+"' aria-expanded='false' aria-controls='"+fxId+"'>"
+      +"<i>"+label+"</i>"+esc(m[0])+"<em>"+esc(m[1])+"</em></button>"
+      +"<p class='mv-meta'><span class='tpill c"+TYPES.indexOf(m[2])+(m[2]==="電"?" light":"")+"'>"+m[2]+"</span>"+m[3]
+      +"<b>"+m[4]+" / "+m[5]+" / "+m[6]+"</b></p>"+locRow+"</div>";
   }).join("");
 }
-function moveTable(title,str,kind,emptyText){
+function moveTable(i,title,str,kind,emptyText){
   var n=str?str.split(",").length:0;
   var head="<h5>"+title+"<span class='n'>"+n+" 招</span></h5>";
   if(!n)return head+"<p class='ohg-empty'>"+emptyText+"</p>";
-  return head+"<table class='moves'><thead><tr><th>"+(kind==="tm"?"學習機":kind==="tutor"?"來源":"等級")+"</th><th>招式</th><th>屬性</th><th>分類</th><th class='num'>威力 / 命中 / PP</th></tr></thead><tbody>"
-    +moveRows(str,kind)+"</tbody></table>";
+  return head+"<div class='moves'>"+moveRows(i,str,kind)+"</div>";
 }
 function ohgBadge(l){
   return l[0]===0?"<span class='ohg-badge'>4.0.3 可取得</span>"
@@ -491,6 +512,27 @@ function statsHtml(i){
   return "<div class='stat-sec'><h4>起源心金 4.0.3 種族值"+ohgBadge(LEARN[i])+"</h4>"
     +"<div class='stat-grid'>"+rows+"</div><p class='ohg-note'>"+note+"</p></div>";
 }
+function moveFxHtml(mid){
+  var m=MOVES[mid];if(!m)return "";
+  var prio=(m[9]>0?"+":"")+m[9];
+  var meta="<span>優先度 "+prio+"</span>"+(m[10]?"<span>目標："+esc(m[10])+"</span>":"");
+  var changes=m[11]?"<div class='fx-changes'><b>起源心金變更</b>　"+esc(m[11])+"</div>":"";
+  return "<div class='fx-zh'>"+esc(m[7])+"</div>"
+    +"<div class='fx-en' lang='en'>"+esc(m[8])+"</div>"
+    +"<div class='fx-meta'>"+meta+"</div>"+changes;
+}
+function abilityFxHtml(aid){
+  var a=ABILITIES[aid];if(!a)return "";
+  var extra=a[5]?"<div class='fx-changes'><b>"+(a[4]===2?"新增說明":"起源心金變更")+"</b>　"+esc(a[5])+"</div>":"";
+  var power=ABILITY_POWER[aid]?"<div class='ab-power'><b>數值效果</b>　"+esc(ABILITY_POWER[aid])+"</div>":"";
+  var lk=ABILITY_LINKS[aid]||["",""];
+  var srcLinks=[];
+  if(lk[0])srcLinks.push("<a href='https://originheartgold.github.io/abilities/"+lk[0]+"/' target='_blank' rel='noopener'>起源心金特性頁（"+esc(a[1])+"）</a>");
+  if(lk[1])srcLinks.push("<a href='https://wiki.52poke.com/zh-hant/"+lk[1]+"' target='_blank' rel='noopener'>神奇寶貝百科「"+esc(a[0])+"（特性）」</a>");
+  var src=srcLinks.length?"<div class='ab-src'>資料來源："+srcLinks.join(" · ")+"</div>":"";
+  return "<div class='fx-zh'>"+esc(a[2])+"</div>"
+    +"<div class='fx-en' lang='en'>"+esc(a[3])+"</div>"+power+extra+src;
+}
 function abilityHtml(i){
   var parts=ABILITY_OF[i].split("|");
   var reg=parts[0]?parts[0].split(","):[],hid=parts[1]?parts[1].split(","):[];
@@ -499,20 +541,10 @@ function abilityHtml(i){
     var fxId="ab-"+i+"-"+idx+"-"+aid;
     var badge=a[4]===1?"<span class='ab-badge'>起源心金變更</span>"
       :a[4]===2?"<span class='ab-badge new'>起源心金新增</span>":"";
-    var extra=a[5]?"<div class='fx-changes'><b>"+(a[4]===2?"新增說明":"起源心金變更")+"</b>　"+esc(a[5])+"</div>":"";
-    var power=ABILITY_POWER[aid]?"<div class='ab-power'><b>數值效果</b>　"+esc(ABILITY_POWER[aid])+"</div>":"";
-    var lk=ABILITY_LINKS[aid]||["",""];
-    var srcLinks=[];
-    if(lk[0])srcLinks.push("<a href='https://originheartgold.github.io/abilities/"+lk[0]+"/' target='_blank' rel='noopener'>起源心金特性頁（"+esc(a[1])+"）</a>");
-    if(lk[1])srcLinks.push("<a href='https://wiki.52poke.com/zh-hant/"+lk[1]+"' target='_blank' rel='noopener'>神奇寶貝百科「"+esc(a[0])+"（特性）」</a>");
-    var src=srcLinks.length?"<div class='ab-src'>資料來源："+srcLinks.join(" · ")+"</div>":"";
     return "<div class='ab-row"+(isHidden?" is-hidden":"")+"'><span class='ab-kind'>"+kind+"</span>"
-      +"<div class='ab-name'><button type='button' class='mv-toggle' aria-expanded='false' aria-controls='"+fxId+"' title='展開／收合特性效果'>"
+      +"<div class='ab-name'><button type='button' class='mv-toggle' data-aid='"+aid+"' aria-expanded='false' aria-controls='"+fxId+"'>"
       +esc(a[0])+"<span class='en'>"+esc(a[1])+"</span>"+badge+"<span class='chev' aria-hidden='true'>▸</span></button>"
-      +"<div class='ab-detail' id='"+fxId+"' hidden>"
-      +"<div class='fx-zh'>"+esc(a[2])+"</div>"
-      +"<div class='fx-en' lang='en'>"+esc(a[3])+"</div>"+power+extra+src
-      +"</div></div></div>";
+      +"</div></div>";
   }
   var rows=reg.map(function(aid,k){return row(aid,reg.length>1?"一般特性 "+(k+1):"一般特性",false,k)}).join("");
   rows+=hid.length?hid.map(function(aid,k){return row(aid,"隱藏特性",true,reg.length+k)}).join("")
@@ -566,57 +598,136 @@ function learnsetHtml(i){
   var regional=DATA[i][1].indexOf("的樣子")>=0
     ?"<p class='ohg-note'>地區型態的教授招式與原種相同（來源圖鑑以種族計算）。</p>":"";
   return "<div class='move-sec'><h4>起源心金 4.0.3 招式表</h4>"+note
-    +"<p class='ohg-note'>點招式名稱可展開／收合效果說明、優先度與起源心金變更；教授招式下方附教授地點、費用與任務條件。</p>"
-    +moveTable("等級招式",l[1],"lv","4.0.3 的遊戲資料中沒有等級招式。")
-    +moveTable("學習機招式（TM／HM）",l[2],"tm","4.0.3 的遊戲資料中沒有可學的學習機招式。")
-    +moveTable("教授招式",l[3],"tutor","4.0.3 的教授名單中，沒有這隻寶可夢可學的招式。")
+    +"<p class='ohg-note'>點招式名稱可展開／收合效果說明、優先度與起源心金變更；教授招式下方附教授地點、費用與任務條件；招式右側數字依序為威力／命中／PP。</p>"
+    +moveTable(i,"等級招式",l[1],"lv","4.0.3 的遊戲資料中沒有等級招式。")
+    +moveTable(i,"學習機招式（TM／HM）",l[2],"tm","4.0.3 的遊戲資料中沒有可學的學習機招式。")
+    +moveTable(i,"教授招式",l[3],"tutor","4.0.3 的教授名單中，沒有這隻寶可夢可學的招式。")
     +regional
     +"<p class='ohg-note'>另有「頭錘」教授在 25 號道路（免費），但來源圖鑑未公布完整可學名單，故未列入上表；可在遊戲中向教授確認。</p>"
     +"</div>";
 }
-var curIdx=-1;
-function openDetail(i,scrollTop){
-  curIdx=i;var d=DATA[i],types=d[4].split("/");
+function detailHtml(i){
+  var d=DATA[i],types=d[4].split("/");
   var tagLabels=d[6].split("").map(function(c){return TAGS[c]}).filter(Boolean);
-  var pos=visibleIdx.indexOf(i);
-  $("sheet").innerHTML=
-    "<div class='top'><div><div class='no'>"+pad(d[0])+" · "+GENS[d[5]-1][0]+"</div>"
-    +"<h3 id='mZh'>"+esc(d[1])+"</h3><div class='alt'>"+esc(d[2])+" · "+esc(d[3])+"</div></div>"
-    +"<button class='x' id='mClose' aria-label='關閉'>✕</button></div>"
-    +"<div class='duo' style='--t:"+TYPE_COLOR[types[0]]+"'>"
+  return "<div class='duo' style='--t:"+TYPE_COLOR[types[0]]+"'>"
     +"<figure><div class='sprite always-normal' style='--x:"+d[7]+";--y:"+d[8]+"'></div><figcaption>一般</figcaption></figure>"
     +"<figure><div class='sprite always-shiny' style='--x:"+d[7]+";--y:"+d[8]+"'></div><figcaption>閃光</figcaption></figure></div>"
     +"<dl class='kv'><dt>屬性</dt><dd><span class='types' style='margin:0'>"
     +types.map(function(t){return "<span class='tpill"+(t==='電'?' light':'')+"' style='--c:"+TYPE_COLOR[t]+"'>"+t+"</span>"}).join("")+"</span></dd>"
     +(tagLabels.length?"<dt>分類</dt><dd>"+tagLabels.join("、")+"</dd>":"")
-    +"<dt>世代</dt><dd>"+GENS[d[5]-1][0]+"（"+GENS[d[5]-1][1]+"）</dd></dl>"
+    +"<dt>世代</dt><dd>"+GENS[d[5]-1][0]+"</dd></dl>"
     +evoHtml(i)+abilityHtml(i)+statsHtml(i)+learnsetHtml(i)
-    +"<div class='actions' style='margin-top:20px'>"
-    +"<button class='btn' id='mPrev' "+(pos<=0?"disabled style='opacity:.4'":"")+">← 上一隻</button>"
-    +"<button class='btn' id='mNext' "+(pos<0||pos>=visibleIdx.length-1?"disabled style='opacity:.4'":"")+">下一隻 →</button>"
-    +"<span class='spacer'></span>"
-    +"<a class='btn' target='_blank' rel='noopener' href='https://wiki.52poke.com"+d[9]+"'>神奇寶貝百科 ↗</a></div>";
-  $("overlay").classList.add("open");
-  if(scrollTop)$("sheet").scrollTop=0;
-  $("mClose").addEventListener("click",closeDetail);
-  var p=$("mPrev"),n=$("mNext");
-  if(p&&pos>0)p.addEventListener("click",function(){openDetail(visibleIdx[pos-1])});
-  if(n&&pos>=0&&pos<visibleIdx.length-1)n.addEventListener("click",function(){openDetail(visibleIdx[pos+1])});
+    +"<div class='actions'>"
+    +"<a class='btn' target='_blank' rel='noopener' href='https://wiki.52poke.com"+d[9]+"'>神奇寶貝百科 ↗</a>"
+    +"<button type='button' class='btn collapse-btn' data-idx='"+i+"'>收合這隻 ▴</button></div>";
 }
-function closeDetail(){$("overlay").classList.remove("open")}
-$("sheet").addEventListener("click",function(e){
-  var link=e.target.closest?e.target.closest(".evo-link"):null;
-  if(link){openDetail(+link.getAttribute("data-idx"),true);return}
-  var btn=e.target.closest?e.target.closest(".mv-toggle"):null;
+function estimateHeight(i){
+  var l=LEARN[i];
+  function n(str){return str?str.split(",").length:0}
+  var moves=n(l[1])+n(l[2])+n(l[3]);
+  return 1380+moves*58+n(l[3])*72;
+}
+function buildDetail(i){
+  if(builtState[i])return;
+  detailEls[i].innerHTML=detailHtml(i);
+  builtState[i]=true;
+  detailEls[i].style.minHeight="";
+}
+function recycleDetail(i){
+  if(!builtState[i])return;
+  var h=detailEls[i].offsetHeight;
+  detailEls[i].innerHTML="";
+  builtState[i]=false;
+  detailEls[i].style.minHeight=(h>0?h:estimateHeight(i))+"px";
+}
+function setOpen(i,open,buildNow){
+  openState[i]=open;
+  detailEls[i].hidden=!open;
+  cardEls[i].classList.toggle("open",open);
+  headEls[i].setAttribute("aria-expanded",open?"true":"false");
+  if(open){
+    if(buildNow||!hasIO)buildDetail(i);
+    else if(!builtState[i])detailEls[i].style.minHeight=estimateHeight(i)+"px";
+  }else{
+    detailEls[i].style.minHeight="";
+  }
+}
+function toggleCard(i){setOpen(i,!openState[i],true);refreshExpandBtn()}
+function allVisibleOpen(){
+  return visibleIdx.length>0&&visibleIdx.every(function(i){return openState[i]});
+}
+function refreshExpandBtn(){
+  var b=$("expandBtn");if(!b)return;
+  var all=allVisibleOpen();
+  b.textContent=all?"▴ 全部收合":"▾ 一鍵全開";
+  b.setAttribute("aria-pressed",all?"true":"false");
+}
+function pokeObserver(i){
+  if(!buildObs)return;
+  buildObs.unobserve(cardEls[i]);
+  buildObs.observe(cardEls[i]);
+}
+function expandAll(){
+  visibleIdx.forEach(function(i){
+    if(!openState[i])setOpen(i,true,false);
+    if(!builtState[i])pokeObserver(i);
+  });
+  refreshExpandBtn();
+  toast(visibleIdx.length<DATA.length
+    ?"已展開目前顯示的 "+visibleIdx.length+" 隻，可像秘技一樣往下連續瀏覽"
+    :"已展開全部 "+DATA.length+" 隻，可像秘技一樣往下連續瀏覽");
+}
+function collapseAll(){
+  openState.forEach(function(open,i){
+    if(!open)return;
+    setOpen(i,false);
+    if(builtState[i]){detailEls[i].innerHTML="";builtState[i]=false}
+  });
+  refreshExpandBtn();
+  toast("已全部收合");
+}
+$("expandBtn").addEventListener("click",function(){
+  if(allVisibleOpen())collapseAll();else expandAll();
+});
+function gotoPokemon(idx){
+  if(cardEls[idx].hidden){
+    state={q:"",gen:0,type:"",tag:""};$("q").value="";$("clearQ").style.display="none";tagSel.value="";apply();
+  }
+  setOpen(idx,true,true);refreshExpandBtn();
+  requestAnimationFrame(function(){
+    var offset=window.innerWidth>640?$("toolbar").offsetHeight+10:10;
+    var y=cardEls[idx].getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo(0,Math.max(0,y));
+    cardEls[idx].classList.add("flash");
+    setTimeout(function(){cardEls[idx].classList.remove("flash")},1800);
+  });
+}
+sectionsEl.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var link=e.target.closest(".evo-link");
+  if(link){gotoPokemon(+link.getAttribute("data-idx"));return}
+  var col=e.target.closest(".collapse-btn");
+  if(col){var ci=+col.getAttribute("data-idx");setOpen(ci,false);refreshExpandBtn();return}
+  var btn=e.target.closest(".mv-toggle");
   if(!btn)return;
-  var row=document.getElementById(btn.getAttribute("aria-controls"));
-  if(!row)return;
-  var open=row.hidden;
-  row.hidden=!open;
+  var fxId=btn.getAttribute("aria-controls");
+  var box=document.getElementById(fxId);
+  if(!box){
+    if(btn.hasAttribute("data-mid")){
+      box=document.createElement("div");box.className="mv-detail";box.id=fxId;
+      box.innerHTML=moveFxHtml(btn.getAttribute("data-mid"));
+      btn.closest(".mv-row").appendChild(box);
+    }else{
+      box=document.createElement("div");box.className="ab-detail";box.id=fxId;
+      box.innerHTML=abilityFxHtml(btn.getAttribute("data-aid"));
+      btn.parentNode.appendChild(box);
+    }
+    box.hidden=true;
+  }
+  var open=box.hidden;
+  box.hidden=!open;
   btn.setAttribute("aria-expanded",open?"true":"false");
 });
-$("overlay").addEventListener("click",function(e){if(e.target===this)closeDetail()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
 
 /* single-file offline download: embed both sprite sheets as data URLs */
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3600)}
@@ -631,8 +742,8 @@ $("dlBtn").addEventListener("click",function(){
   var cs=getComputedStyle(document.documentElement);function sheet(name){var v=cs.getPropertyValue(name).trim();var m=v.match(/url\("?([\s\S]*?)"?\)$/);return m?m[1]:v}Promise.all([toDataURL(sheet("--sheet-normal")),toDataURL(sheet("--sheet-shiny"))]).then(function(urls){
     var clone=document.documentElement.cloneNode(true);
     var sec=clone.querySelector("#sections");if(sec)sec.innerHTML="";
-    var ov=clone.querySelector("#overlay");if(ov){ov.classList.remove("open")}
-    var sh=clone.querySelector("#sheet");if(sh)sh.innerHTML="";
+    var eb=clone.querySelector("#expandBtn");if(eb){eb.textContent="▾ 一鍵全開";eb.setAttribute("aria-pressed","false");eb.disabled=false;eb.style.opacity=""}
+    var tst=clone.querySelector("#toast");if(tst){tst.className="toast";tst.textContent=""}
     var cnt=clone.querySelector("#count");if(cnt)cnt.innerHTML="";
     clone.querySelector("body").className="";
     var html="<!doctype html>\n"+clone.outerHTML;
