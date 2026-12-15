@@ -270,6 +270,54 @@ button.evo-link:focus-visible,.evo-info:focus-visible,.ab-name button:focus-visi
 .fx-meta span{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:11.5px;color:var(--ink)}
 .fx-changes{margin-top:9px;font-size:12.5px;line-height:1.6}
 .fx-changes b{color:var(--accent)}
+/* move sheet tabs: effect / who can learn it, grouped by learn method */
+.fx-tabs{display:flex;gap:4px;background:var(--chip);border-radius:10px;padding:3px;margin:9px 0 4px}
+.fx-tab{flex:1;min-height:34px;border:0;background:none;border-radius:8px;padding:5px 4px;
+  font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.fx-tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(20,30,45,.16)}
+.fx-tab .n{font-size:11.5px;font-weight:400;color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
+.fx-tab:focus-visible,.fx-only:focus-visible,.fx-learn-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.fx-learn-tools{display:flex;align-items:center;gap:8px;margin:7px 0 2px}
+.fx-only{display:inline-flex;align-items:center;gap:7px;min-height:32px;border:1px solid var(--line);
+  background:var(--surface2);border-radius:999px;padding:4px 11px 4px 6px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.fx-switch{width:30px;height:18px;flex:none;border-radius:999px;background:var(--chip);position:relative;transition:background .15s}
+.fx-switch::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--surface);box-shadow:0 1px 3px rgba(20,30,45,.35);transition:left .15s}
+.fx-only[aria-pressed="true"] .fx-switch{background:var(--accent)}
+.fx-only[aria-pressed="true"] .fx-switch::after{left:14px}
+@media (prefers-reduced-motion:reduce){.fx-switch,.fx-switch::after{transition:none}}
+.fx-learn-list{max-height:min(320px,54vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  border-top:1px solid var(--line);margin-top:5px}
+.fx-learn-list::-webkit-scrollbar{width:6px}
+.fx-learn-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.fx-learn-head{position:sticky;top:0;z-index:1;background:var(--surface);display:flex;align-items:baseline;gap:6px;
+  padding:8px 2px 4px;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.fx-learn-head .n{color:var(--muted);font-size:11.5px;font-weight:400;font-variant-numeric:tabular-nums}
+.fx-learn-where{color:var(--muted);font-size:11.5px;line-height:1.5;padding:0 2px 4px}
+.fx-learn-row{width:100%;height:34px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;align-items:center;
+  border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);background:none;
+  padding:2px;text-align:left;font-size:13px;color:inherit;
+  content-visibility:auto;contain-intrinsic-size:auto 34px}
+.fx-learn-row:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.fx-learn-row.is-current{background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.fx-learn-row .sprite{--s:28px}
+.fx-learn-name{display:flex;align-items:center;gap:5px;min-width:0;font-weight:600}
+.fx-learn-name .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-learn-name .nm.long{font-size:11.5px}
+.fx-learn-name .nm.xlong{font-size:10.5px}
+/* flagged rows stack the badge under the name so it never crushes it */
+.fx-learn-name.has-flag{flex-direction:column;align-items:flex-start;gap:0}
+.fx-learn-name.has-flag .nm{line-height:16px;max-width:100%}
+.fx-learn-name.has-flag .fx-learn-flag{font-size:9.5px;line-height:13px;padding:0 5px}
+.fx-learn-flag{flex:none;font-size:10px;line-height:16px;font-weight:600;border-radius:999px;padding:0 6px;
+  background:#fbe7e4;color:#9c2b1d;white-space:nowrap}
+.fx-learn-flag.unk{background:#fdf0d3;color:#7a5a08}
+@media (prefers-color-scheme:dark){
+  .fx-learn-flag{background:#45201b;color:#ffb0a3}.fx-learn-flag.unk{background:#453a16;color:#f2d488}
+}
+.fx-learn-meta{color:var(--muted);font-size:11.5px;line-height:1.3;font-variant-numeric:tabular-nums;
+  white-space:normal;max-width:52px;text-align:right}
+.fx-learn-empty{color:var(--muted);font-size:12.5px;line-height:1.6;padding:12px 2px}
 .tutor-loc{background:var(--surface2);padding:7px 9px 8px;font-size:12.5px;line-height:1.6;border-radius:10px;margin:8px 0 2px}
 .tutor-loc .where{font-weight:600}
 .tutor-loc .quest{color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -293,6 +341,7 @@ button.evo-link:focus-visible,.evo-info:focus-visible,.ab-name button:focus-visi
   .evo-slot,.ab-list,.moves-scroll{height:auto;overflow:visible}
   .mv-fill{display:none}
   .fx-pop{position:static;max-height:none;box-shadow:none;margin:6px}
+  .fx-learn-list{max-height:none;overflow:visible}
 }
 </style>
 <script src="sprites-normal-1.js"></script>
@@ -319,7 +368,7 @@ if(css){var st=document.createElement("style");st.textContent=css;document.head.
 <div class="wrap">
 <header>
   <h1><span class="ball" aria-hidden="true"></span>全國圖鑑寶可夢列表</h1>
-  <p class="sub">按全國圖鑑編號排列，含地區型態。點任一隻會<b>直接在卡片裡展開</b>起源心金 4.0.3 的進化、特性、種族值與等級／學習機／教授招式；每張展開<b>最多八張卡片長</b>，而且每一欄的起始位置與招式欄位（等級／編號、招式名、屬性、分類、威力、命中）在每張卡都完全對齊，進化前後並排就能一眼比對：<b>有底色的是與進化前相比新增的招式，紅色加底線的等級是學習等級與進化前不同</b>。招式太多放不下的欄位可在欄內上下捲動，已展開卡片的同一欄會同步捲動；點招式或特性名稱會浮出效果說明（教授地點也在裡面），不擠動欄位。按工具列的「一鍵全開」可把目前顯示的全部展開，像翻傳統秘技一樣連續往下瀏覽；手機橫向時操作欄會自動收起，按右上角按鈕可叫回來。資料與圖片都已打包在這一頁裡，<b>開啟後斷網也能查</b>；也可以下載成單一 HTML 檔，存到手機或電腦離線打開。</p>
+  <p class="sub">按全國圖鑑編號排列，含地區型態。點任一隻會<b>直接在卡片裡展開</b>起源心金 4.0.3 的進化、特性、種族值與等級／學習機／教授招式；每張展開<b>最多八張卡片長</b>，而且每一欄的起始位置與招式欄位（等級／編號、招式名、屬性、分類、威力、命中）在每張卡都完全對齊，進化前後並排就能一眼比對：<b>有底色的是與進化前相比新增的招式，紅色加底線的等級是學習等級與進化前不同</b>。招式太多放不下的欄位可在欄內上下捲動，已展開卡片的同一欄會同步捲動；點招式或特性名稱會浮出效果說明（教授地點也在裡面），不擠動欄位；招式浮層還可切到「可學寶可夢」，依等級／學習機／教授分組列出誰能學（可只看可取得的），點名字直接跳到那隻。按工具列的「一鍵全開」可把目前顯示的全部展開，像翻傳統秘技一樣連續往下瀏覽；手機橫向時操作欄會自動收起，按右上角按鈕可叫回來。資料與圖片都已打包在這一頁裡，<b>開啟後斷網也能查</b>；也可以下載成單一 HTML 檔，存到手機或電腦離線打開。</p>
   <div class="stats">
     <span class="stat"><b>1025</b>種寶可夢</span>
     <span class="stat"><b>1082</b>列（含地區型態）</span>
@@ -573,7 +622,7 @@ function moveRows(i,str,kind){
     else if(kind==="tm"){label=code>200?"H"+("0"+(code-200)).slice(-2):String(code);
       full=(code>200?"HM"+("0"+(code-200)).slice(-2):"TM"+(code<10?"0"+code:code))+" "+m[0]}
     else{label=code===0?"進化":String(code);full=(code===0?"進化時":"Lv."+code)+" "+m[0]}
-    var cls="",title=full+" · "+m[1]+"（點看效果）";
+    var cls="",title=full+" · "+m[1]+"（點看效果與可學寶可夢）";
     if(diff){
       if(kind==="lv"){
         if(!diff.lv[mid]){cls=" diff-new";diffs++;title="與進化前相比新增："+title}
@@ -647,6 +696,116 @@ function moveFxHtml(mid,kind){
   return "<div class='fx-fields'>"+fields+"</div>"
     +"<div class='fx-zh'>"+esc(m[7])+"</div>"
     +"<div class='fx-en' lang='en'>"+esc(m[8])+"</div>"+loc+changes;
+}
+/* Reverse learnset index, built once on first move sheet: who can learn
+   each move, grouped by method. lv entries merge repeat levels for the
+   same row (e.g. Sketch); total counts distinct rows across methods. */
+var MOVE_LEARNERS=null,fxOnlyObtainable=false;
+function moveLearners(mid){
+  if(!MOVE_LEARNERS){
+    MOVE_LEARNERS={};
+    LEARN.forEach(function(l,i){
+      var seen={};
+      function entry(m){
+        var e=MOVE_LEARNERS[m];
+        if(!e)e=MOVE_LEARNERS[m]={lv:[],lvAt:{},tm:[],tutor:[],total:0};
+        if(!seen[m]){seen[m]=1;e.total++}
+        return e;
+      }
+      if(l[1])l[1].split(",").forEach(function(pair){
+        var kv=pair.split(":"),e=entry(kv[1]),at=e.lvAt[i];
+        if(at===undefined){at=e.lv.length;e.lvAt[i]=at;e.lv.push([i,[]])}
+        if(e.lv[at][1].indexOf(+kv[0])<0)e.lv[at][1].push(+kv[0]);
+      });
+      if(l[2])l[2].split(",").forEach(function(pair){
+        var kv=pair.split(":");entry(kv[1]).tm.push([i,+kv[0]]);
+      });
+      if(l[3])l[3].split(",").forEach(function(m){entry(m).tutor.push([i])});
+    });
+    Object.keys(MOVE_LEARNERS).forEach(function(m){
+      var e=MOVE_LEARNERS[m];delete e.lvAt;
+      e.lv.forEach(function(r){r[1].sort(function(a,b){return a-b})});
+      e.lv.sort(function(a,b){return a[1][0]-b[1][0]||a[0]-b[0]});
+    });
+  }
+  return MOVE_LEARNERS[mid]||{lv:[],tm:[],tutor:[],total:0};
+}
+function lvLabel(codes,full){
+  var parts=codes.map(function(c){return c===0?"進化時":"Lv."+c});
+  if(full)return parts.join("・");
+  if(parts.length===1)return parts[0];
+  if(codes[0]===0&&codes[1]===1&&codes.length===2)return "進化時";
+  if(parts.length===2)return parts.join("・");
+  return codes[0]===0?"進化時…":parts[0]+"・"+parts[1]+"…";
+}
+function learnRowHtml(i,meta,fromIdx){
+  var d=DATA[i],st=LEARN[i][0];
+  var flag=st===1?"<span class='fx-learn-flag'>不可取得</span>"
+    :st===2?"<span class='fx-learn-flag unk'>取得未確認</span>":"";
+  var title=pad(d[0])+" "+d[1]+(meta?" · "+meta.full:"")
+    +(st===1?" · 起源心金 4.0.3 不可取得":st===2?" · 起源心金 4.0.3 取得方式未確認":"")
+    +(i===fromIdx?" · 目前查看":"");
+  return "<button type='button' class='fx-learn-row"+(i===fromIdx?" is-current":"")
+    +"' data-goto='"+i+"' title='"+esc(title)+"'>"
+    +"<span class='sprite' style='--x:"+d[7]+";--y:"+d[8]+"' aria-hidden='true'></span>"
+    +"<span class='fx-learn-name"+(flag?" has-flag":"")+"'><span class='nm"
+    +(d[1].length>=10?" xlong":d[1].length>=7?" long":"")+"'>"+esc(d[1])+"</span>"+flag+"</span>"
+    +(meta&&meta.short?"<span class='fx-learn-meta'>"+esc(meta.short)+"</span>":"<span></span>")
+    +"</button>";
+}
+function learnersHtml(mid,fromIdx,onlyObtainable){
+  var e=moveLearners(mid),visible={},html="";
+  function keep(i){return !onlyObtainable||LEARN[i][0]===0}
+  function group(title,rows,where){
+    if(!rows.length)return;
+    html+="<div class='fx-learn-head'>"+esc(title)
+      +"<span class='n'>"+rows.length+" 隻</span></div>"
+      +(where?"<div class='fx-learn-where'>"+where+"</div>":"")
+      +rows.join("");
+  }
+  group("等級招式",e.lv.filter(function(r){return keep(r[0])}).map(function(r){
+    visible[r[0]]=1;
+    return learnRowHtml(r[0],{short:lvLabel(r[1],false),full:lvLabel(r[1],true)+" 學習"},fromIdx);
+  }));
+  var tmCode=e.tm.length?e.tm[0][1]:0;
+  group("學習機 "+(tmCode>200?"HM"+("0"+(tmCode-200)).slice(-2)
+      :"TM"+(tmCode<10?"0"+tmCode:tmCode)),
+    e.tm.filter(function(r){return keep(r[0])}).map(function(r){
+      visible[r[0]]=1;return learnRowHtml(r[0],null,fromIdx);
+    }));
+  var t=TUTORS[mid],where="";
+  if(t)where=esc(t[0])+" · 費用："+esc(t[3]);
+  group("教授招式",e.tutor.filter(function(r){return keep(r[0])}).map(function(r){
+    visible[r[0]]=1;return learnRowHtml(r[0],null,fromIdx);
+  }),where);
+  if(!html)html="<div class='fx-learn-empty'>沒有可取得的寶可夢能學這招。</div>";
+  return {html:html,visible:Object.keys(visible).length};
+}
+function movePopHtml(mid,kind,baseId,fromIdx){
+  var total=moveLearners(mid).total;
+  return "<div class='fx-tabs' role='tablist' aria-label='招式資訊'>"
+    +"<button type='button' class='fx-tab' role='tab' id='"+baseId+"-tab-effect'"
+    +" aria-selected='true' aria-controls='"+baseId+"-panel-effect' data-fx-tab='effect'>效果</button>"
+    +"<button type='button' class='fx-tab' role='tab' id='"+baseId+"-tab-learn' tabindex='-1'"
+    +" aria-selected='false' aria-controls='"+baseId+"-panel-learn' data-fx-tab='learn'>可學寶可夢"
+    +"<span class='n'>"+total+"</span></button></div>"
+    +"<div class='fx-panel' role='tabpanel' id='"+baseId+"-panel-effect'"
+    +" aria-labelledby='"+baseId+"-tab-effect' data-fx-panel='effect'>"+moveFxHtml(mid,kind)+"</div>"
+    +"<div class='fx-panel' role='tabpanel' id='"+baseId+"-panel-learn'"
+    +" aria-labelledby='"+baseId+"-tab-learn' data-fx-panel='learn' data-mid='"+mid
+    +"' data-from='"+fromIdx+"' hidden>"
+    +"<div class='fx-learn-tools'><button type='button' class='fx-only' data-fx-only"
+    +" aria-pressed='"+(fxOnlyObtainable?"true":"false")+"'>"
+    +"<span class='fx-switch' aria-hidden='true'></span>只看可取得</button></div>"
+    +"<div class='fx-learn-list' data-fx-list></div></div>";
+}
+function renderLearners(pop){
+  var panel=pop.querySelector("[data-fx-panel='learn']");if(!panel)return;
+  var r=learnersHtml(panel.getAttribute("data-mid"),
+    +panel.getAttribute("data-from"),fxOnlyObtainable);
+  panel.querySelector("[data-fx-list]").innerHTML=r.html;
+  panel.querySelector("[data-fx-only]").title=
+    fxOnlyObtainable?"可取得 "+r.visible+" 隻":"";
 }
 function abilityFxHtml(aid){
   var a=ABILITIES[aid];if(!a)return "";
@@ -867,17 +1026,44 @@ function openPop(btn,titleHtml,bodyHtml,pin){
   card.appendChild(pop);
   popBtn=btn;popEl=pop;popPinned=!!pin;
   btn.setAttribute("aria-expanded","true");
-  var cardRect=card.getBoundingClientRect(),btnRect=btn.getBoundingClientRect();
+  positionPop(btn);
+  if(pin)pop.querySelector(".fx-pop-close").focus();
+}
+/* Anchor under the tapped row on open; after a tab switch only clamp, so
+   a taller sheet slides up into the viewport/card instead of being cut
+   off by the card's overflow, and the tab stays under the pointer. */
+function positionPop(anchorBtn){
+  if(!popEl)return;
+  var card=popEl.closest(".card");if(!card)return;
+  var cardRect=card.getBoundingClientRect();
   var minTop=8,tb=document.getElementById("toolbar");
   if(tb&&!document.body.classList.contains("tb-collapsed")){
     var tr=tb.getBoundingClientRect();
     if(tr.top<=0&&tr.bottom>0)minTop=tr.bottom+6;
   }
-  var vpTop=Math.max(minTop,Math.min(btnRect.bottom+4,window.innerHeight-pop.offsetHeight-8));
+  var popH=popEl.offsetHeight;
+  var vpTop=anchorBtn
+    ?Math.max(minTop,Math.min(anchorBtn.getBoundingClientRect().bottom+4,
+        window.innerHeight-popH-8))
+    :Math.max(minTop,Math.min(popEl.getBoundingClientRect().top,
+        window.innerHeight-popH-8));
   var top=vpTop-cardRect.top;
-  var maxTop=cardRect.height-pop.offsetHeight-6;
-  pop.style.top=Math.max(6,Math.min(top,Math.max(6,maxTop)))+"px";
-  if(pin)pop.querySelector(".fx-pop-close").focus();
+  var maxTop=cardRect.height-popH-6;
+  popEl.style.top=Math.max(6,Math.min(top,Math.max(6,maxTop)))+"px";
+}
+function switchFxTab(pop,name){
+  var tabs=pop.querySelectorAll("[data-fx-tab]"),panels=pop.querySelectorAll("[data-fx-panel]");
+  tabs.forEach(function(t){
+    var on=t.getAttribute("data-fx-tab")===name;
+    t.setAttribute("aria-selected",on?"true":"false");
+    t.tabIndex=on?0:-1;
+  });
+  panels.forEach(function(p){p.hidden=p.getAttribute("data-fx-panel")!==name});
+  if(name==="learn"){
+    var list=pop.querySelector("[data-fx-list]");
+    if(list&&!list.innerHTML)renderLearners(pop);
+  }
+  positionPop(null);
 }
 function showEvoPop(info,pin){
   var i2=+info.getAttribute("data-ci"),side=+info.getAttribute("data-side"),pos=+info.getAttribute("data-pos");
@@ -887,11 +1073,37 @@ function showEvoPop(info,pin){
 }
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&popEl)closePop(true);
+  var tab=e.target.closest?e.target.closest("[data-fx-tab]"):null;
+  if(!tab||!popEl)return;
+  var tabs=[].slice.call(popEl.querySelectorAll("[data-fx-tab]")),at=tabs.indexOf(tab),next=null;
+  if(e.key==="ArrowRight")next=tabs[(at+1)%tabs.length];
+  else if(e.key==="ArrowLeft")next=tabs[(at+tabs.length-1)%tabs.length];
+  else if(e.key==="Home")next=tabs[0];
+  else if(e.key==="End")next=tabs[tabs.length-1];
+  if(next){e.preventDefault();switchFxTab(popEl,next.getAttribute("data-fx-tab"));next.focus()}
 });
 sectionsEl.addEventListener("click",function(e){
   if(!e.target.closest)return;
   if(e.target.closest(".fx-pop-close")){closePop(true);return}
-  if(e.target.closest(".fx-pop"))return;
+  var pop=e.target.closest(".fx-pop");
+  if(pop){
+    var tab=e.target.closest("[data-fx-tab]");
+    if(tab){switchFxTab(pop,tab.getAttribute("data-fx-tab"));return}
+    var only=e.target.closest("[data-fx-only]");
+    if(only){
+      fxOnlyObtainable=!fxOnlyObtainable;
+      only.setAttribute("aria-pressed",fxOnlyObtainable?"true":"false");
+      renderLearners(pop);positionPop(null);return;
+    }
+    var go=e.target.closest("[data-goto]");
+    if(go){
+      var gi=+go.getAttribute("data-goto");
+      closePop(false);gotoPokemon(gi);
+      if(headEls[gi])headEls[gi].focus({preventScroll:true});
+      return;
+    }
+    return;
+  }
   var link=e.target.closest(".evo-link");
   if(link){closePop(false);gotoPokemon(+link.getAttribute("data-idx"));return}
   var col=e.target.closest(".collapse-btn");
@@ -902,8 +1114,11 @@ sectionsEl.addEventListener("click",function(e){
   if(!btn)return;
   if(btn.hasAttribute("data-mid")){
     var m=MOVES[btn.getAttribute("data-mid")];
+    var card=btn.closest(".card");
     openPop(btn,esc(m[0])+"<span class='en'>"+esc(m[1])+"</span>",
-      moveFxHtml(btn.getAttribute("data-mid"),btn.getAttribute("data-kind")),true);
+      movePopHtml(btn.getAttribute("data-mid"),btn.getAttribute("data-kind"),
+        btn.getAttribute("aria-controls"),
+        card?+card.getAttribute("data-i"):-1),true);
   }else{
     var a=ABILITIES[btn.getAttribute("data-aid")];
     var badge=a[4]===1?"<span class='ab-badge'>起源心金變更</span>"
