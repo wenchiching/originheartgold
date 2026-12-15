@@ -159,6 +159,14 @@ body.tb-collapsed #toolbarToggle{display:block}
   .ohg-badge{background:#173a22;color:#8fd6a2}.ohg-badge.no{background:#45201b;color:#ffb0a3}.ohg-badge.unk{background:#453a16;color:#f2d488}
 }
 .ohg-note{color:var(--muted);font-size:11.5px;line-height:1.55;margin:0}
+.ohg-badge.spacer{background:transparent;color:transparent}
+/* only unobtainable (and unconfirmed) rows are marked, on the card corner */
+.card-flag{position:absolute;top:8px;right:8px;z-index:2;font-size:11px;line-height:17px;font-weight:600;
+  border-radius:999px;padding:0 8px;background:#fbe7e4;color:#9c2b1d;white-space:nowrap;box-shadow:var(--shadow)}
+.card-flag.unk{background:#fdf0d3;color:#7a5a08}
+@media (prefers-color-scheme:dark){
+  .card-flag{background:#45201b;color:#ffb0a3}.card-flag.unk{background:#453a16;color:#f2d488}
+}
 /* evolution: one fixed slot for "from", one for "to" */
 .evo-sec{height:82px}
 .evo-slot{height:31px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain}
@@ -317,7 +325,7 @@ if(css){var st=document.createElement("style");st.textContent=css;document.head.
     <span class="stat"><b>1082</b>列（含地區型態）</span>
     <span class="stat"><b>9</b>個世代</span>
     <span class="stat"><b>18</b>種屬性</span>
-    <span class="stat"><b>790</b>列在起源心金 4.0.3 可取得</span>
+    <span class="stat"><b>289</b>列在起源心金 4.0.3 不可取得</span>
     <span class="stat"><b>84</b>招教授招式（含地點）</span>
     <span class="stat"><b>310</b>種特性（含起源心金新增）</span>
     <span class="stat"><b>517</b>條進化路線（含等級）</span>
@@ -353,7 +361,7 @@ if(css){var st=document.createElement("style");st.textContent=css;document.head.
 <div class="empty" id="empty">找不到符合的寶可夢。<br>換個關鍵字，或按「重設篩選」看看。</div>
 
 <footer>
-  資料與小圖來源：<a href="https://wiki.52poke.com/zh-hant/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E5%88%97%E8%A1%A8%EF%BC%88%E6%8C%89%E5%85%A8%E5%9B%BD%E5%9B%BE%E9%89%B4%E7%BC%96%E5%8F%B7%EF%BC%89" target="_blank" rel="noopener">神奇寶貝百科「寶可夢列表（按全國圖鑑編號）」</a>，於 2026-12-14 抓取打包。點任一隻會在卡片裡展開一般／閃光圖對照，以及起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式；展開內容裡的百科連結需要網路，其餘功能離線可用。招式表來源：<a href="https://originheartgold.github.io/pokemon/" target="_blank" rel="noopener">Origin HeartGold English 圖鑑</a>（資料讀自起源心金 4.0.3／英文版 v1.0.0-rc8 的遊戲資料，於 2026-12-14 抓取打包），招式中文名與中文效果說明對照<a href="https://wiki.52poke.com/zh-hant/%E6%8B%9B%E5%BC%8F%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「招式列表」</a>；展開招式後附的英文效果、優先度、目標與「起源心金變更」來自 <a href="https://originheartgold.github.io/moves/" target="_blank" rel="noopener">Origin HeartGold English 招式圖鑑</a>，中英文說明有差異時以英文與變更欄為準。種族值、教授招式與教授地點同樣來自該圖鑑（圖鑑列表、<a href="https://originheartgold.github.io/tutors/" target="_blank" rel="noopener">教授招式總表</a>與<a href="https://originheartgold.github.io/stat-changes/" target="_blank" rel="noopener">種族值變更頁</a>，於 2026-12-14 抓取打包）；教授地點的中文為對照譯名，括號內為來源英文原名，費用與任務條件照來源列出。教授招式以種族計算，地區型態與原種相同；爆炸烈焰／瘋狂植物／加農水炮（僅各世代御三家的最終進化型）與衝浪（僅皮卡丘）依來源任務說明補入各隻的教授表；「頭錘」教授在 25 號道路（免費），但來源未公布完整可學名單，故未列入各隻的教授表。特性（一般／隱藏）與英文效果來自該圖鑑的<a href="https://originheartgold.github.io/abilities/" target="_blank" rel="noopener">特性圖鑑</a>與寶可夢列表，於 2026-12-15 抓取打包；特性中文名與原版中文說明對照<a href="https://wiki.52poke.com/zh-hant/%E7%89%B9%E6%80%A7%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「特性列表」</a>，起源心金改過或新增的特性，中文效果為依來源英文效果所作的譯文，新增特性的中文名亦為譯名（「超級日光」「火焰鬃毛」「龍皮膚」為官方中文名），中英文有差異時以英文為準；「月光守護者」在遊戲內沒有名稱，為來源所記的別稱。進化等級與條件同樣來自該圖鑑，於 2026-12-15 抓取打包；道具中文名為官方譯名，條件中文為依來源英文所作的譯文並附英文原文，標「起源心金新增」的是原版心金沒有的進化路線，標「起源心金變更」的附原版方式對照，標「4.0.3 無法進化」的是所需道具無法取得或該方式在本作無效；超極巨化型態不是進化階段，未列入進化表。未在 4.0.3 登場的寶可夢，進化、特性、種族值與招式表為遊戲資料中為它設定的內容，正常遊玩無法取得。特性展開後的「數值效果」於 2026-12-15 補上並全面擴充，共 224 種特性（原威力／傷害／命中倍率 100 種，本次新增 124 種、擴充 7 種）：除威力／傷害／命中百分比外，也寫明速度倍率、攻擊／防禦／特攻／特防／速度等能力階級升降與換算（+1階＝1.5倍／+50%、+2階＝2倍／+100%、−1階≈0.67倍／約−33%）、HP回復或損失比例（分數同時換算百分比）、接觸或觸發機率、要害率階級與機率、反傷比例、重量倍率與優先度。數值以起源心金 4.0.3 官方特性頁為優先（標「起源心金數值」）；起源心金未變更者沿用神奇寶貝百科原版數值並註明；起源心金有變更但來源未公布幅度者標明未確認，不臆測數字。每個特性下方都附起源心金特性頁與（原版有的）神奇寶貝百科特性頁超連結，可點開核對。來源未公布而標未確認的項目：「火焰皮膚」的威力提升幅度、「飛毛腿」速度與攻擊的提升幅度、「戰鬥盔甲」新增反傷的比例、「水幕」水流環回復是否成立、「孢子」50%總機率中三種狀態的分配、「超級日光」晴天倍率的套用細節，以及「腐蝕」與另一屬性的疊加方式。版面說明：每張展開固定為八張卡片長，各欄位在每張卡的起始位置相同，招式一列一行並對齊等級／編號、招式名、屬性、分類、威力、命中欄位（手機窄欄時分類與命中改在點開的效果說明裡）；等級欄只寫數字（「進化」為進化時學習），學習機欄只寫編號（H 開頭為 HM），屬性欄的「超能」為超能力、分類欄的「物／特／變」為物理／特殊／變化，招式英文名與 PP 在點開的效果說明裡。與進化前相比新增的招式以底色標示、學習等級不同的以紅色加底線的等級標示，欄位標題旁的「●數字」為該欄不同之處的數量；沒有進化前的寶可夢不標示，有多個進化前型態時以其聯集比較。招式欄放不下的部分可在欄內捲動，已展開卡片的同一欄會同步捲動，欄位保持對齊。寶可夢相關圖像版權屬任天堂／Creatures／GAME FREAK。
+  資料與小圖來源：<a href="https://wiki.52poke.com/zh-hant/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E5%88%97%E8%A1%A8%EF%BC%88%E6%8C%89%E5%85%A8%E5%9B%BD%E5%9B%BE%E9%89%B4%E7%BC%96%E5%8F%B7%EF%BC%89" target="_blank" rel="noopener">神奇寶貝百科「寶可夢列表（按全國圖鑑編號）」</a>，於 2026-12-14 抓取打包。點任一隻會在卡片裡展開一般／閃光圖對照，以及起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式；展開內容裡的百科連結需要網路，其餘功能離線可用。招式表來源：<a href="https://originheartgold.github.io/pokemon/" target="_blank" rel="noopener">Origin HeartGold English 圖鑑</a>（資料讀自起源心金 4.0.3／英文版 v1.0.0-rc8 的遊戲資料，於 2026-12-14 抓取打包），招式中文名與中文效果說明對照<a href="https://wiki.52poke.com/zh-hant/%E6%8B%9B%E5%BC%8F%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「招式列表」</a>；展開招式後附的英文效果、優先度、目標與「起源心金變更」來自 <a href="https://originheartgold.github.io/moves/" target="_blank" rel="noopener">Origin HeartGold English 招式圖鑑</a>，中英文說明有差異時以英文與變更欄為準。種族值、教授招式與教授地點同樣來自該圖鑑（圖鑑列表、<a href="https://originheartgold.github.io/tutors/" target="_blank" rel="noopener">教授招式總表</a>與<a href="https://originheartgold.github.io/stat-changes/" target="_blank" rel="noopener">種族值變更頁</a>，於 2026-12-14 抓取打包）；教授地點的中文為對照譯名，括號內為來源英文原名，費用與任務條件照來源列出。教授招式以種族計算，地區型態與原種相同；爆炸烈焰／瘋狂植物／加農水炮（僅各世代御三家的最終進化型）與衝浪（僅皮卡丘）依來源任務說明補入各隻的教授表；「頭錘」教授在 25 號道路（免費），但來源未公布完整可學名單，故未列入各隻的教授表。特性（一般／隱藏）與英文效果來自該圖鑑的<a href="https://originheartgold.github.io/abilities/" target="_blank" rel="noopener">特性圖鑑</a>與寶可夢列表，於 2026-12-15 抓取打包；特性中文名與原版中文說明對照<a href="https://wiki.52poke.com/zh-hant/%E7%89%B9%E6%80%A7%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「特性列表」</a>，起源心金改過或新增的特性，中文效果為依來源英文效果所作的譯文，新增特性的中文名亦為譯名（「超級日光」「火焰鬃毛」「龍皮膚」為官方中文名），中英文有差異時以英文為準；「月光守護者」在遊戲內沒有名稱，為來源所記的別稱。進化等級與條件同樣來自該圖鑑，於 2026-12-15 抓取打包；道具中文名為官方譯名，條件中文為依來源英文所作的譯文並附英文原文，標「起源心金新增」的是原版心金沒有的進化路線，標「起源心金變更」的附原版方式對照，標「4.0.3 無法進化」的是所需道具無法取得或該方式在本作無效；超極巨化型態不是進化階段，未列入進化表。標「不可取得」的寶可夢未在 4.0.3 登場，進化、特性、種族值與招式表為遊戲資料中為它設定的內容，正常遊玩無法取得；標「取得未確認」的取得方式尚未確認。特性展開後的「數值效果」於 2026-12-15 補上並全面擴充，共 224 種特性（原威力／傷害／命中倍率 100 種，本次新增 124 種、擴充 7 種）：除威力／傷害／命中百分比外，也寫明速度倍率、攻擊／防禦／特攻／特防／速度等能力階級升降與換算（+1階＝1.5倍／+50%、+2階＝2倍／+100%、−1階≈0.67倍／約−33%）、HP回復或損失比例（分數同時換算百分比）、接觸或觸發機率、要害率階級與機率、反傷比例、重量倍率與優先度。數值以起源心金 4.0.3 官方特性頁為優先（標「起源心金數值」）；起源心金未變更者沿用神奇寶貝百科原版數值並註明；起源心金有變更但來源未公布幅度者標明未確認，不臆測數字。每個特性下方都附起源心金特性頁與（原版有的）神奇寶貝百科特性頁超連結，可點開核對。來源未公布而標未確認的項目：「火焰皮膚」的威力提升幅度、「飛毛腿」速度與攻擊的提升幅度、「戰鬥盔甲」新增反傷的比例、「水幕」水流環回復是否成立、「孢子」50%總機率中三種狀態的分配、「超級日光」晴天倍率的套用細節，以及「腐蝕」與另一屬性的疊加方式。版面說明：每張展開固定為八張卡片長，各欄位在每張卡的起始位置相同，招式一列一行並對齊等級／編號、招式名、屬性、分類、威力、命中欄位（手機窄欄時分類與命中改在點開的效果說明裡）；等級欄只寫數字（「進化」為進化時學習），學習機欄只寫編號（H 開頭為 HM），屬性欄的「超能」為超能力、分類欄的「物／特／變」為物理／特殊／變化，招式英文名與 PP 在點開的效果說明裡。與進化前相比新增的招式以底色標示、學習等級不同的以紅色加底線的等級標示，欄位標題旁的「●數字」為該欄不同之處的數量；沒有進化前的寶可夢不標示，有多個進化前型態時以其聯集比較。招式欄放不下的部分可在欄內捲動，已展開卡片的同一欄會同步捲動，欄位保持對齊。寶可夢相關圖像版權屬任天堂／Creatures／GAME FREAK。
 </footer>
 </div>
 
@@ -417,9 +425,14 @@ DATA.forEach(function(d,i){
   var head=document.createElement("button");head.type="button";head.className="card-head";
   head.setAttribute("aria-expanded","false");
   head.setAttribute("aria-controls","detail-"+i);
-  head.setAttribute("aria-label",pad(d[0])+" "+d[1]+"，展開／收合說明");
+  var ohgSt=LEARN[i][0];
+  head.setAttribute("aria-label",pad(d[0])+" "+d[1]
+    +(ohgSt===1?"，起源心金 4.0.3 不可取得":ohgSt===2?"，起源心金 4.0.3 取得方式未確認":"")
+    +"，展開／收合說明");
   var zhCls=d[1].length>=11?"zh xlong":d[1].length>=7?"zh long":"zh";
-  head.innerHTML="<div class='pic'><div class='sprite' style='--x:"+d[7]+";--y:"+d[8]+"' role='img' aria-label='"+esc(d[1])+"'></div></div>"
+  head.innerHTML=(ohgSt===1?"<span class='card-flag' title='未在起源心金 4.0.3 登場，正常遊玩無法取得'>不可取得</span>"
+      :ohgSt===2?"<span class='card-flag unk' title='起源心金 4.0.3 的取得方式尚未確認'>取得未確認</span>":"")
+    +"<div class='pic'><div class='sprite' style='--x:"+d[7]+";--y:"+d[8]+"' role='img' aria-label='"+esc(d[1])+"'></div></div>"
     +"<div class='meta'><div class='no'>"+pad(d[0])+"</div><div class='"+zhCls+"' title='"+esc(d[1])+"'>"+esc(d[1])+"</div>"
     +"<div class='alt' title='"+esc(d[2])+" · "+esc(d[3])+"'>"+esc(d[2])+" · "+esc(d[3])+"</div></div>"
     +"<div class='types'>"+types.map(function(t){return "<span class='tpill"+(t==="電"?" light":"")+"' style='--c:"+TYPE_COLOR[t]+"'>"+t+"</span>"}).join("")
@@ -449,7 +462,7 @@ function renderChips(){
   TYPES.forEach(function(t){typeChips.appendChild(chip(t,state.type===t,function(){state.type=state.type===t?"":t;apply()},"type",TYPE_COLOR[t]))});
 }
 var tagSel=$("tagSel");
-tagSel.innerHTML="<option value=''>特別分類：全部</option><option value='ohg'>起源心金 4.0.3 可取得</option>"+Object.keys(TAGS).map(function(k){return "<option value='"+k+"'>"+TAGS[k]+"</option>"}).join("");
+tagSel.innerHTML="<option value=''>特別分類：全部</option><option value='ohg'>起源心金 4.0.3 不可取得</option>"+Object.keys(TAGS).map(function(k){return "<option value='"+k+"'>"+TAGS[k]+"</option>"}).join("");
 tagSel.addEventListener("change",function(){state.tag=tagSel.value;apply()});
 
 /* search index: ability names, evolution conditions, move zh + en names and TM/HM codes each row has in Origin HeartGold 4.0.3 */
@@ -469,6 +482,8 @@ var moveSearch=LEARN.map(function(l,i){
     });
   });
   EVO[i][0].concat(EVO[i][1]).forEach(function(e){parts.push(e[1],e[2].toLowerCase())});
+  if(l[0]===1)parts.push("不可取得","未登場");
+  else if(l[0]===2)parts.push("取得未確認","未確認");
   if(l[3]){
     parts.push("教授");
     l[3].split(",").forEach(function(mid){
@@ -482,7 +497,7 @@ var moveSearch=LEARN.map(function(l,i){
 function matches(d,i){
   if(state.gen&&d[5]!==state.gen)return false;
   if(state.type&&d[4].split("/").indexOf(state.type)<0)return false;
-  if(state.tag==="ohg"){if(LEARN[i][0]!==0)return false}
+  if(state.tag==="ohg"){if(LEARN[i][0]===0)return false}
   else if(state.tag&&d[6].indexOf(state.tag)<0)return false;
   if(state.q){
     var q=state.q.toLowerCase().replace(/^#/,"");
@@ -594,9 +609,9 @@ function moveTable(i,title,str,kind,emptyText,slots){
     +body+"</div></div>";
 }
 function ohgBadge(l){
-  return l[0]===0?"<span class='ohg-badge'>4.0.3 可取得</span>"
-    :l[0]===1?"<span class='ohg-badge no'>未在 4.0.3 登場</span>"
-    :"<span class='ohg-badge unk'>登場方式未確認</span>";
+  return l[0]===1?"<span class='ohg-badge no'>4.0.3 不可取得</span>"
+    :l[0]===2?"<span class='ohg-badge unk'>取得方式未確認</span>"
+    :"<span class='ohg-badge spacer' aria-hidden='true'>&nbsp;</span>";
 }
 var STAT_NAMES=["HP","攻擊","防禦","特攻","特防","速度"];
 function statColor(v){return v<50?"#d64541":v<80?"#e08a2e":v<100?"#c9a227":v<120?"#4f9d55":"#2f7fc4"}
