@@ -1454,6 +1454,7 @@ $("dlBtn").addEventListener("click",function(){
     clone.querySelector("body").className="";
     var tb=clone.querySelector("#toolbarToggle");if(tb){tb.textContent="⌃ 隱藏操作欄";tb.setAttribute("aria-expanded","true")}
     var pops=clone.querySelectorAll(".fx-pop");for(var pi=0;pi<pops.length;pi++)pops[pi].remove();
+    var sts=clone.querySelectorAll("style");for(var si=0;si<sts.length;si++){if(sts[si].textContent.length>100000&&sts[si].textContent.indexOf("data:image/webp;base64,")>=0)sts[si].remove()}
     var html="<!doctype html>\n"+clone.outerHTML;
     var b64=function(u){var i=u.indexOf(",");return i>=0?u.slice(i+1):u};
     var embed="<script>window.__sheetNormal=\""+b64(urls[0])+"\";window.__sheetShiny=\""+b64(urls[1])+"\";<\/script>";
