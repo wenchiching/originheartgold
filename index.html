@@ -1457,8 +1457,8 @@ $("dlBtn").addEventListener("click",function(){
     var html="<!doctype html>\n"+clone.outerHTML;
     var b64=function(u){var i=u.indexOf(",");return i>=0?u.slice(i+1):u};
     var embed="<script>window.__sheetNormal=\""+b64(urls[0])+"\";window.__sheetShiny=\""+b64(urls[1])+"\";<\/script>";
-    if(html.indexOf('<script src="sprites-normal-1.js"></script>')>=0){
-      html=html.replace('<script src="sprites-normal-1.js"></script>',embed);
+    if(html.indexOf('<script src="sprites-normal-1.js"><\/script>')>=0){
+      html=html.replace('<script src="sprites-normal-1.js"><\/script>',embed);
       html=html.replace(/<script src="sprites-[^"]*"><\/script>\s*/g,"");
     }else{
       html=html.replace(/<script>window\.__sheetNormal="[^"]*";window\.__sheetShiny="[^"]*";<\/script>/,embed);
