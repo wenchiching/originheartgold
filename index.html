@@ -1455,8 +1455,15 @@ $("dlBtn").addEventListener("click",function(){
     var tb=clone.querySelector("#toolbarToggle");if(tb){tb.textContent="⌃ 隱藏操作欄";tb.setAttribute("aria-expanded","true")}
     var pops=clone.querySelectorAll(".fx-pop");for(var pi=0;pi<pops.length;pi++)pops[pi].remove();
     var html="<!doctype html>\n"+clone.outerHTML;
-    html=html.split("assets/sprites-"+"normal.webp").join(urls[0]);
-    html=html.split("assets/sprites-"+"shiny.webp").join(urls[1]);
+    var b64=function(u){var i=u.indexOf(",");return i>=0?u.slice(i+1):u};
+    var embed="<script>window.__sheetNormal=\""+b64(urls[0])+"\";window.__sheetShiny=\""+b64(urls[1])+"\";<\/script>";
+    if(html.indexOf('<script src="sprites-normal-1.js"></script>')>=0){
+      html=html.replace('<script src="sprites-normal-1.js"></script>',embed);
+      html=html.replace(/<script src="sprites-[^"]*"><\/script>\s*/g,"");
+    }else{
+      html=html.replace(/<script>window\.__sheetNormal="[^"]*";window\.__sheetShiny="[^"]*";<\/script>/,embed);
+      if(html.indexOf("window.__sheetNormal=\"")<0)html=html.replace("</head>",embed+"</head>");
+    }
     var blob=new Blob([html],{type:"text/html;charset=utf-8"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download="寶可夢全國圖鑑離線版.html";document.body.appendChild(a);a.click();a.remove();
