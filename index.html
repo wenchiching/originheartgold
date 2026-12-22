@@ -1445,7 +1445,7 @@ function toDataURL(url){
 $("dlBtn").addEventListener("click",function(){
   var btn=this;btn.disabled=true;btn.style.opacity=.6;
   toast("正在打包圖片與資料，請稍等…");
-  var cs=getComputedStyle(document.documentElement);function sheet(name){var v=cs.getPropertyValue(name).trim();var m=v.match(/url\("?([\s\S]*?)"?\)$/);return m?m[1]:v}Promise.all([toDataURL(sheet("--sheet-normal")),toDataURL(sheet("--sheet-shiny"))]).then(function(urls){
+  var cs=getComputedStyle(document.documentElement);function sheet(name){var v=cs.getPropertyValue(name).trim();var m=v.match(/url\("?([\s\S]*?)"?\)$/);return m?m[1]:v}((window.__sheetNormal&&window.__sheetShiny)?Promise.resolve(["data:image/webp;base64,"+window.__sheetNormal,"data:image/webp;base64,"+window.__sheetShiny]):Promise.all([toDataURL(sheet("--sheet-normal")),toDataURL(sheet("--sheet-shiny"))])).then(function(urls){
     var clone=document.documentElement.cloneNode(true);
     var sec=clone.querySelector("#sections");if(sec)sec.innerHTML="";
     var eb=clone.querySelector("#expandBtn");if(eb){eb.textContent="▾ 一鍵全開";eb.setAttribute("aria-pressed","false");eb.disabled=false;eb.style.opacity=""}
