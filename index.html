@@ -234,23 +234,26 @@ button.evo-link:focus-visible,.evo-info:focus-visible,.ab-name button:focus-visi
 .stat-bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
 .stat-cell .so{color:var(--muted);font-size:10px;line-height:10px;height:10px;white-space:nowrap;overflow:hidden}
 /* moves: one line per move, identical field columns in every card.
-   columns = 等級/TM編號 | 招式名 | 屬性 | 分類(物攻/特攻/變化) | 威力 | 命中率
+   columns = 等級/TM編號 | 招式名 | 屬性 | 分類(物/特/變) | 威力 | 命中率
    Category and accuracy stay visible at every width; the name column
-   is the only flexible one and ellipsizes on the narrowest cards. */
+   is the only flexible one and ellipsizes on the narrowest cards.
+   Accuracy shows no % sign; a vertical divider separates it from power. */
 .move-sec.mv-sec-lv{height:362px}
 .move-sec.mv-sec-tm{height:578px}
 .move-sec.mv-sec-tutor{height:200px}
-.mv-head{height:20px;display:grid;grid-template-columns:19px minmax(0,1fr) 17px 19px 18px 23px;column-gap:1px;
+.mv-head{height:20px;display:grid;grid-template-columns:19px minmax(0,1fr) 17px 12px 19px 21px;column-gap:2px;
   align-items:center;padding-right:6px;font-size:12.5px;font-weight:700}
 .mv-title{grid-column:1/4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv-title .n{color:var(--muted);font-weight:400;font-size:11px}
 .diff-count{color:var(--accent);font-size:11px;font-weight:700}
 .mv-head .fh{color:var(--muted);font-size:9.5px;font-weight:400;text-align:center;white-space:nowrap}
 .mv-head .fh-num{text-align:right}
+.mv-head .fh-acc{align-self:stretch;display:flex;align-items:center;justify-content:flex-end;
+  border-left:1px solid color-mix(in srgb,var(--muted) 45%,transparent)}
 .moves-scroll{overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain}
 .moves-scroll::-webkit-scrollbar,.evo-slot::-webkit-scrollbar,.ab-list::-webkit-scrollbar{width:6px}
 .moves-scroll::-webkit-scrollbar-thumb,.evo-slot::-webkit-scrollbar-thumb,.ab-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
-.mv-row{height:18px;width:100%;display:grid;grid-template-columns:19px minmax(0,1fr) 17px 19px 18px 23px;column-gap:1px;
+.mv-row{height:18px;width:100%;display:grid;grid-template-columns:19px minmax(0,1fr) 17px 12px 19px 21px;column-gap:2px;
   align-items:center;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);
   background:none;padding:0;text-align:left;font-size:12px;line-height:18px;color:inherit}
 .mv-row:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
@@ -260,16 +263,17 @@ button.evo-link:focus-visible,.evo-info:focus-visible,.ab-name button:focus-visi
 .mv-name.long{font-size:10.5px}
 .mv-name.xlong{font-size:10px;letter-spacing:-.5px}
 .mv-type{width:17px;height:15px;line-height:15px;font-size:9px;padding:0;text-align:center}
-/* category reads as 物攻 / 特攻 / 變化, warm for physical, indigo for special */
-.mv-cat{font-size:10px;font-weight:700;text-align:center;white-space:nowrap}
+/* category reads as a single character 物 / 特 / 變, warm for physical, indigo for special */
+.mv-cat{font-size:11px;font-weight:700;text-align:center;white-space:nowrap}
 .cat-phys{color:var(--cat-phys)}
 .cat-spec{color:var(--cat-spec)}
 .cat-stat{color:var(--cat-stat)}
 .fx-fields .cat-phys,.fx-fields .cat-spec{font-weight:700}
 .mv-num{font-size:10.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mv-num.wide{font-size:8.5px;letter-spacing:-1px}
-.mv-acc{font-size:10px;font-weight:600;color:var(--ink);letter-spacing:-.3px}
-.mv-acc .pct{font-size:7.5px;font-weight:400;color:var(--muted)}
+/* accuracy: bare number (no %), split from power by a vertical divider */
+.mv-acc{font-size:10px;font-weight:600;color:var(--ink);letter-spacing:-.3px;
+  border-left:1px solid color-mix(in srgb,var(--muted) 45%,transparent)}
 /* difference vs the pre-evolution, at a glance */
 .mv-row.diff-new{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .mv-row.diff-new .mv-lab{color:var(--accent);font-weight:700}
@@ -679,11 +683,14 @@ var DIFF=DATA.map(function(d,i){
 });
 function typeAbbr(tp){return tp==="超能力"?"超能":tp}
 function catLabel(c){return c==="物理"?"物攻":c==="特殊"?"特攻":"變化"}
+/* move rows show the category as one character: 物 / 特 / 變 */
+function catShort(c){return c==="物理"?"物":c==="特殊"?"特":"變"}
 function catClass(c){return c==="物理"?"cat-phys":c==="特殊"?"cat-spec":"cat-stat"}
 /* accuracy: a number is a percentage; "—" on a damaging move never
    misses, on a status move it means no accuracy check */
 function accText(m){return typeof m[5]==="number"?m[5]+"%":m[3]==="變化"?"—":"必中"}
-function accHtml(m){return typeof m[5]==="number"?m[5]+"<span class='pct'>%</span>":accText(m)}
+/* row display drops the % sign; the divider from power carries the meaning */
+function accHtml(m){return typeof m[5]==="number"?String(m[5]):accText(m)}
 function accTitle(m){return typeof m[5]==="number"?"命中率 "+m[5]+"%":m[3]==="變化"?"命中率 —（不判定命中）":"必中（不會落空）"}
 function moveRows(i,str,kind){
   var diff=DIFF[i],diffs=0;
@@ -709,7 +716,7 @@ function moveRows(i,str,kind){
       +"' aria-expanded='false' aria-controls='"+fxId+"'>"
       +"<span class='mv-lab'>"+label+"</span><span class='mv-name"+(m[0].length>=6?" xlong":m[0].length>=5?" long":"")+"'>"+esc(m[0])+"</span>"
       +"<span class='tpill mv-type c"+TYPES.indexOf(m[2])+(m[2]==="電"?" light":"")+"' title='"+m[2]+"'>"+typeAbbr(m[2])+"</span>"
-      +"<span class='mv-cat "+catClass(m[3])+"' title='"+(m[3]==="變化"?"變化招式":m[3]+"（"+catLabel(m[3])+"）")+"'>"+catLabel(m[3])+"</span>"
+      +"<span class='mv-cat "+catClass(m[3])+"' title='"+(m[3]==="變化"?"變化招式":m[3]+"（"+catLabel(m[3])+"）")+"'>"+catShort(m[3])+"</span>"
       +"<span class='mv-num"+(isNaN(m[4])&&m[4]!=="—"?" wide":"")+"' title='威力'>"+m[4]+"</span>"
       +"<span class='mv-num mv-acc' title='"+accTitle(m)+"'>"+accHtml(m)+"</span></button>";
   }).join("");
@@ -721,11 +728,11 @@ function moveTable(i,title,str,kind,emptyText,slots){
   var body=n?r.html:"<div class='mv-empty-row'>"+emptyText+"</div>";
   for(var k=(n||1);k<slots;k++)body+="<div class='mv-fill' aria-hidden='true'></div>";
   return "<div class='sec move-sec mv-sec-"+kind+"'><div class='mv-head'>"
-    +"<span class='mv-title' title='"+title+"（欄位：等級／編號、招式名、屬性、分類（物攻／特攻／變化）、威力、命中率"+(n>slots?"；這一欄可上下捲動，其他已展開卡片的同一欄會同步捲動":"")+"）'>"
+    +"<span class='mv-title' title='"+title+"（欄位：等級／編號、招式名、屬性、分類（物／特／變）、威力、命中率"+(n>slots?"；這一欄可上下捲動，其他已展開卡片的同一欄會同步捲動":"")+"）'>"
     +title+"<span class='n'>"+n+"招</span>"
     +(r.diffs?"<span class='diff-count' title='與進化前相比新增或學習等級不同的招式數'>●"+r.diffs+"</span>":"")
     +(n>slots?"<span class='diff-count' style='color:var(--muted)' title='可上下捲動，其他已展開卡片的同一欄會同步捲動'>↕</span>":"")
-    +"</span><span class='fh fh-cat' title='分類：物攻／特攻／變化'>分類</span>"
+    +"</span><span class='fh fh-cat' title='分類：物＝物攻、特＝特攻、變＝變化'></span>"
     +"<span class='fh fh-num'>威力</span><span class='fh fh-num fh-acc' title='命中率'>命中</span></div>"
     +"<div class='moves-scroll' data-kind='"+kind+"' style='height:"+(slots*18)+"px' tabindex='0' aria-label='"+title+"，可捲動'>"
     +body+"</div></div>";
