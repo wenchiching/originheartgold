@@ -123,6 +123,9 @@ body.list .types{margin-top:0;flex:none}
 .empty{display:none;text-align:center;color:var(--muted);padding:56px 16px;font-size:16px;line-height:1.7}
 footer{margin-top:44px;color:var(--muted);font-size:13.5px;line-height:1.8;border-top:1px solid var(--line);padding-top:18px}
 footer a{color:var(--navy)}
+#visitorCounter{margin-top:10px;display:flex;align-items:center;gap:8px}
+#visitorCounter:empty{display:none}
+#visitorCounter img{display:block;height:20px}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);
   background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14.5px;z-index:60;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
@@ -466,6 +469,7 @@ if(css){var st=document.createElement("style");st.textContent=css;document.head.
 
 <footer>
   資料與小圖來源：<a href="https://wiki.52poke.com/zh-hant/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E5%88%97%E8%A1%A8%EF%BC%88%E6%8C%89%E5%85%A8%E5%9B%BD%E5%9B%BE%E9%89%B4%E7%BC%96%E5%8F%B7%EF%BC%89" target="_blank" rel="noopener">神奇寶貝百科「寶可夢列表（按全國圖鑑編號）」</a>，於 2026-12-14 抓取打包。點任一隻會在卡片裡展開一般／閃光圖對照，以及起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式；展開內容裡的百科連結需要網路，其餘功能離線可用。招式表來源：<a href="https://originheartgold.github.io/pokemon/" target="_blank" rel="noopener">Origin HeartGold English 圖鑑</a>（資料讀自起源心金 4.0.3／英文版 v1.0.0-rc8 的遊戲資料，於 2026-12-14 抓取打包），招式中文名與中文效果說明對照<a href="https://wiki.52poke.com/zh-hant/%E6%8B%9B%E5%BC%8F%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「招式列表」</a>；展開招式後附的英文效果、優先度、目標與「起源心金變更」來自 <a href="https://originheartgold.github.io/moves/" target="_blank" rel="noopener">Origin HeartGold English 招式圖鑑</a>，中英文說明有差異時以英文與變更欄為準。種族值、教授招式與教授地點同樣來自該圖鑑（圖鑑列表、<a href="https://originheartgold.github.io/tutors/" target="_blank" rel="noopener">教授招式總表</a>與<a href="https://originheartgold.github.io/stat-changes/" target="_blank" rel="noopener">種族值變更頁</a>，於 2026-12-14 抓取打包）；教授地點的中文為對照譯名，括號內為來源英文原名，費用與任務條件照來源列出。教授招式以種族計算，地區型態與原種相同；爆炸烈焰／瘋狂植物／加農水炮（僅各世代御三家的最終進化型）與衝浪（僅皮卡丘）依來源任務說明補入各隻的教授表；「頭錘」教授在 25 號道路（免費），但來源未公布完整可學名單，故未列入各隻的教授表。特性（一般／隱藏）與英文效果來自該圖鑑的<a href="https://originheartgold.github.io/abilities/" target="_blank" rel="noopener">特性圖鑑</a>與寶可夢列表，於 2026-12-15 抓取打包；特性中文名與原版中文說明對照<a href="https://wiki.52poke.com/zh-hant/%E7%89%B9%E6%80%A7%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「特性列表」</a>，起源心金改過或新增的特性，中文效果為依來源英文效果所作的譯文，新增特性的中文名亦為譯名（「超級日光」「火焰鬃毛」「龍皮膚」為官方中文名），中英文有差異時以英文為準；「月光守護者」在遊戲內沒有名稱，為來源所記的別稱。進化等級與條件同樣來自該圖鑑，於 2026-12-15 抓取打包；道具中文名為官方譯名，條件中文為依來源英文所作的譯文並附英文原文，標「起源心金新增」的是原版心金沒有的進化路線，標「起源心金變更」的附原版方式對照，標「4.0.3 無法進化」的是所需道具無法取得或該方式在本作無效；超極巨化型態不是進化階段，未列入進化表。標「不可取得」的寶可夢未在 4.0.3 登場，進化、特性、種族值與招式表為遊戲資料中為它設定的內容，正常遊玩無法取得；標「取得未確認」的取得方式尚未確認。特性展開後的「數值效果」於 2026-12-15 補上並全面擴充，共 224 種特性（原威力／傷害／命中倍率 100 種，本次新增 124 種、擴充 7 種）：除威力／傷害／命中百分比外，也寫明速度倍率、攻擊／防禦／特攻／特防／速度等能力階級升降與換算（+1階＝1.5倍／+50%、+2階＝2倍／+100%、−1階≈0.67倍／約−33%）、HP回復或損失比例（分數同時換算百分比）、接觸或觸發機率、要害率階級與機率、反傷比例、重量倍率與優先度。數值以起源心金 4.0.3 官方特性頁為優先（標「起源心金數值」）；起源心金未變更者沿用神奇寶貝百科原版數值並註明；起源心金有變更但來源未公布幅度者標明未確認，不臆測數字。每個特性下方都附起源心金特性頁與（原版有的）神奇寶貝百科特性頁超連結，可點開核對。來源未公布而標未確認的項目：「火焰皮膚」的威力提升幅度、「飛毛腿」速度與攻擊的提升幅度、「戰鬥盔甲」新增反傷的比例、「水幕」水流環回復是否成立、「孢子」50%總機率中三種狀態的分配、「超級日光」晴天倍率的套用細節，以及「腐蝕」與另一屬性的疊加方式。獲取地點與方式同樣來自該圖鑑每隻寶可夢的「Where to find it」（於 2026-12-15 抓取打包）：野生遇敵 4,203 條（地點、方式、等級、機率），以及初始夥伴、贈送、定點遇敵、景品兌換、交換、蛋與借出歸還共 170 條，條件文字照來源英文列出；地點中文為對照譯名，浮層中附英文原名與來源連結。摘要行取劇情順序最早的地點（衝浪、釣竿、頭錘、碎岩等需工具的方式會往後排，特殊方式的實際開放條件見浮層英文說明），沒有直接取得方式時改寫進化／繁殖／化石復活，不可取得的寫原因類別、浮層附完整原因中英文。相同地點、方式、等級與機率的時段與樓層已合併顯示；早上為 4:00–9:59、白天 10:00–19:59、夜晚 20:00–3:59。狩獵地帶需選定所列區域，候選機率來源未固定；捕蟲大會的數字為權重而非百分比；帕爾公園固定捕捉依星期換表（入場 $10,000、自備精靈球），日期限定遇敵只在該日期取代 1% 草叢欄位。超級噴火龍、水晶大岩蛇、裝甲超夢、洛托姆與代歐奇希斯型態、起源型態騎拉帝納、達摩模式、永恆之花花葉蒂、解放胡帕、鬃岩狼人其他型態等不在列表中的型態，取得方式寫在該隻的浮層「型態附註」。版面說明：每張展開固定為八張卡片長，「獲取」摘要行在一般／閃光圖下方、進化欄上方，高度由學習機與教授欄各少一列挪出，各欄位在每張卡的起始位置相同，招式一列一行並對齊等級／編號、招式名、屬性、分類、威力、命中欄位；等級欄只寫數字（「進化」為進化時學習），學習機欄只寫編號（H 開頭為 HM），屬性欄的「超能」為超能力，分類欄以顏色標示「物攻」（物理）／「特攻」（特殊）／「變化」，命中欄為命中率百分比，攻擊招寫「必中」表示不會落空、變化招寫「—」表示不判定命中，招式英文名與 PP 在點開的效果說明裡。與進化前相比新增的招式以底色標示、學習等級不同的以紅色加底線的等級標示，欄位標題旁的「●數字」為該欄不同之處的數量；沒有進化前的寶可夢不標示，有多個進化前型態時以其聯集比較。招式欄放不下的部分可在欄內捲動，已展開卡片的同一欄會同步捲動，欄位保持對齊。寶可夢相關圖像版權屬任天堂／Creatures／GAME FREAK。
+  <div id="visitorCounter"></div>
 </footer>
 </div>
 
@@ -1479,6 +1483,7 @@ $("dlBtn").addEventListener("click",function(){
     var eb=clone.querySelector("#expandBtn");if(eb){eb.textContent="▾ 一鍵全開";eb.setAttribute("aria-pressed","false");eb.disabled=false;eb.style.opacity=""}
     var tst=clone.querySelector("#toast");if(tst){tst.className="toast";tst.textContent=""}
     var cnt=clone.querySelector("#count");if(cnt)cnt.innerHTML="";
+    var vc=clone.querySelector("#visitorCounter");if(vc)vc.innerHTML="";
     clone.querySelector("body").className="";
     var tb=clone.querySelector("#toolbarToggle");if(tb){tb.textContent="⌃ 隱藏操作欄";tb.setAttribute("aria-expanded","true")}
     var pops=clone.querySelectorAll(".fx-pop");for(var pi=0;pi<pops.length;pi++)pops[pi].remove();
@@ -1509,6 +1514,18 @@ $("dlBtn").addEventListener("click",function(){
 });
 
 apply();
+/* Visitor counter (visitor-badge.laobi.icu): GitHub Pages only. The offline
+   single file and the Muse space never load it, so they never count and
+   never show a broken image; the download handler also strips it above. */
+(function(){
+  if(location.hostname!=="wenchiching.github.io")return;
+  var box=document.getElementById("visitorCounter");if(!box)return;
+  var label=document.createElement("span");label.textContent="拜訪人數";
+  var img=document.createElement("img");
+  img.src="https://visitor-badge.laobi.icu/badge?page_id=wenchiching.originheartgold";
+  img.alt="拜訪人數";
+  box.appendChild(label);box.appendChild(img);
+})();
 </script>
 </body>
 </html>
