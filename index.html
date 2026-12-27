@@ -10,10 +10,10 @@
 :root{
   --bg:#eef1f5; --surface:#ffffff; --surface2:#f6f8fa; --ink:#1b2430; --muted:#66727f;
   --line:#dde3ea; --accent:#d92b20; --accent-ink:#ffffff; --navy:#1d3557;
-  --chip:#e8edf2;--sheet-normal:none;--sheet-shiny:none; --shadow:0 1px 3px rgba(20,30,45,.08),0 6px 18px rgba(20,30,45,.05);
+  --chip:#e8edf2;--cat-phys:#c2410c;--cat-spec:#4338ca;--cat-stat:#66727f;--sheet-normal:none;--sheet-shiny:none; --shadow:0 1px 3px rgba(20,30,45,.08),0 6px 18px rgba(20,30,45,.05);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#10141a;--surface:#1a2029;--surface2:#222a36;--ink:#eef2f7;--muted:#9aa7b5;--line:#2c3542;--accent:#ff4b3e;--navy:#8fb4e8;--chip:#262f3c;--shadow:0 1px 3px rgba(0,0,0,.4)}
+  :root{--bg:#10141a;--surface:#1a2029;--surface2:#222a36;--ink:#eef2f7;--muted:#9aa7b5;--line:#2c3542;--accent:#ff4b3e;--navy:#8fb4e8;--chip:#262f3c;--cat-phys:#fda25e;--cat-spec:#a5b4fc;--cat-stat:#9aa7b5;--shadow:0 1px 3px rgba(0,0,0,.4)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -79,7 +79,7 @@ section.gen>h2 .range{font-size:13px;color:var(--muted);font-weight:400}
 .card-chev{margin-left:auto;color:var(--muted);font-size:13px;line-height:1;transition:transform .18s}
 .card.open .card-chev{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.card-chev{transition:none}}
-.detail{height:1504px;overflow:hidden;border-top:1px solid var(--line);padding:8px;font-size:13px;line-height:1.5}
+.detail{height:1504px;overflow:hidden;border-top:1px solid var(--line);padding:8px 6px;font-size:13px;line-height:1.5}
 .card .pic{height:92px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--t) 26%,transparent),color-mix(in srgb,var(--t) 8%,transparent) 72%)}
 .sprite{--s:80px;width:var(--s);height:var(--s);flex:none;background-repeat:no-repeat;
@@ -234,33 +234,42 @@ button.evo-link:focus-visible,.evo-info:focus-visible,.ab-name button:focus-visi
 .stat-bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
 .stat-cell .so{color:var(--muted);font-size:10px;line-height:10px;height:10px;white-space:nowrap;overflow:hidden}
 /* moves: one line per move, identical field columns in every card.
-   columns = 等級/TM編號 | 招式名 | 屬性 | 分類 | 威力 | 命中 */
+   columns = 等級/TM編號 | 招式名 | 屬性 | 分類(物攻/特攻/變化) | 威力 | 命中率
+   Category and accuracy stay visible at every width; the name column
+   is the only flexible one and ellipsizes on the narrowest cards. */
 .move-sec.mv-sec-lv{height:362px}
 .move-sec.mv-sec-tm{height:578px}
 .move-sec.mv-sec-tutor{height:200px}
-.mv-head{height:20px;display:grid;grid-template-columns:22px minmax(0,1fr) 20px 10px 18px 18px;column-gap:2px;
+.mv-head{height:20px;display:grid;grid-template-columns:19px minmax(0,1fr) 17px 19px 18px 23px;column-gap:1px;
   align-items:center;padding-right:6px;font-size:12.5px;font-weight:700}
 .mv-title{grid-column:1/4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv-title .n{color:var(--muted);font-weight:400;font-size:11px}
 .diff-count{color:var(--accent);font-size:11px;font-weight:700}
-.mv-head .fh{color:var(--muted);font-size:10px;font-weight:400;text-align:center;white-space:nowrap}
+.mv-head .fh{color:var(--muted);font-size:9.5px;font-weight:400;text-align:center;white-space:nowrap}
 .mv-head .fh-num{text-align:right}
 .moves-scroll{overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain}
 .moves-scroll::-webkit-scrollbar,.evo-slot::-webkit-scrollbar,.ab-list::-webkit-scrollbar{width:6px}
 .moves-scroll::-webkit-scrollbar-thumb,.evo-slot::-webkit-scrollbar-thumb,.ab-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
-.mv-row{height:18px;width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) 20px 10px 18px 18px;column-gap:2px;
+.mv-row{height:18px;width:100%;display:grid;grid-template-columns:19px minmax(0,1fr) 17px 19px 18px 23px;column-gap:1px;
   align-items:center;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);
   background:none;padding:0;text-align:left;font-size:12px;line-height:18px;color:inherit}
 .mv-row:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .mv-row[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent)}
-.mv-lab{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
-.mv-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mv-name.long{font-size:11px}
+.mv-lab{font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.mv-name{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-name.long{font-size:10.5px}
 .mv-name.xlong{font-size:10px;letter-spacing:-.5px}
-.mv-type{width:20px;height:15px;line-height:15px;font-size:10px;padding:0;text-align:center}
-.mv-cat{font-size:10.5px;color:var(--muted);text-align:center}
+.mv-type{width:17px;height:15px;line-height:15px;font-size:9px;padding:0;text-align:center}
+/* category reads as 物攻 / 特攻 / 變化, warm for physical, indigo for special */
+.mv-cat{font-size:10px;font-weight:700;text-align:center;white-space:nowrap}
+.cat-phys{color:var(--cat-phys)}
+.cat-spec{color:var(--cat-spec)}
+.cat-stat{color:var(--cat-stat)}
+.fx-fields .cat-phys,.fx-fields .cat-spec{font-weight:700}
 .mv-num{font-size:10.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mv-num.wide{font-size:8.5px;letter-spacing:-1px}
+.mv-acc{font-size:10px;font-weight:600;color:var(--ink);letter-spacing:-.3px}
+.mv-acc .pct{font-size:7.5px;font-weight:400;color:var(--muted)}
 /* difference vs the pre-evolution, at a glance */
 .mv-row.diff-new{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .mv-row.diff-new .mv-lab{color:var(--accent);font-weight:700}
@@ -369,9 +378,11 @@ button.evo-link:focus-visible,.evo-info:focus-visible,.ab-name button:focus-visi
 .evo-extra{font-size:12.5px;line-height:1.6;margin-top:7px}
 .evo-extra b{color:var(--accent)}
 @media (max-width:640px){
-  /* narrow columns: category + accuracy move into the effect sheet */
-  .mv-head,.mv-row{grid-template-columns:22px minmax(0,1fr) 20px 18px}
-  .mv-cat,.mv-acc,.mv-head .fh-cat,.mv-head .fh-acc{display:none}
+  /* narrow cards: category + accuracy stay; shrink padding and name type */
+  .detail{padding:8px 5px}
+  .mv-name{font-size:10.5px}
+  .mv-name.long{font-size:9.5px}
+  .mv-name.xlong{font-size:9px}
 }
 @media print{
   .toolbar,#toolbarToggle{display:none!important}
@@ -451,7 +462,7 @@ if(css){var st=document.createElement("style");st.textContent=css;document.head.
 <div class="empty" id="empty">找不到符合的寶可夢。<br>換個關鍵字，或按「重設篩選」看看。</div>
 
 <footer>
-  資料與小圖來源：<a href="https://wiki.52poke.com/zh-hant/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E5%88%97%E8%A1%A8%EF%BC%88%E6%8C%89%E5%85%A8%E5%9B%BD%E5%9B%BE%E9%89%B4%E7%BC%96%E5%8F%B7%EF%BC%89" target="_blank" rel="noopener">神奇寶貝百科「寶可夢列表（按全國圖鑑編號）」</a>，於 2026-12-14 抓取打包。點任一隻會在卡片裡展開一般／閃光圖對照，以及起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式；展開內容裡的百科連結需要網路，其餘功能離線可用。招式表來源：<a href="https://originheartgold.github.io/pokemon/" target="_blank" rel="noopener">Origin HeartGold English 圖鑑</a>（資料讀自起源心金 4.0.3／英文版 v1.0.0-rc8 的遊戲資料，於 2026-12-14 抓取打包），招式中文名與中文效果說明對照<a href="https://wiki.52poke.com/zh-hant/%E6%8B%9B%E5%BC%8F%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「招式列表」</a>；展開招式後附的英文效果、優先度、目標與「起源心金變更」來自 <a href="https://originheartgold.github.io/moves/" target="_blank" rel="noopener">Origin HeartGold English 招式圖鑑</a>，中英文說明有差異時以英文與變更欄為準。種族值、教授招式與教授地點同樣來自該圖鑑（圖鑑列表、<a href="https://originheartgold.github.io/tutors/" target="_blank" rel="noopener">教授招式總表</a>與<a href="https://originheartgold.github.io/stat-changes/" target="_blank" rel="noopener">種族值變更頁</a>，於 2026-12-14 抓取打包）；教授地點的中文為對照譯名，括號內為來源英文原名，費用與任務條件照來源列出。教授招式以種族計算，地區型態與原種相同；爆炸烈焰／瘋狂植物／加農水炮（僅各世代御三家的最終進化型）與衝浪（僅皮卡丘）依來源任務說明補入各隻的教授表；「頭錘」教授在 25 號道路（免費），但來源未公布完整可學名單，故未列入各隻的教授表。特性（一般／隱藏）與英文效果來自該圖鑑的<a href="https://originheartgold.github.io/abilities/" target="_blank" rel="noopener">特性圖鑑</a>與寶可夢列表，於 2026-12-15 抓取打包；特性中文名與原版中文說明對照<a href="https://wiki.52poke.com/zh-hant/%E7%89%B9%E6%80%A7%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「特性列表」</a>，起源心金改過或新增的特性，中文效果為依來源英文效果所作的譯文，新增特性的中文名亦為譯名（「超級日光」「火焰鬃毛」「龍皮膚」為官方中文名），中英文有差異時以英文為準；「月光守護者」在遊戲內沒有名稱，為來源所記的別稱。進化等級與條件同樣來自該圖鑑，於 2026-12-15 抓取打包；道具中文名為官方譯名，條件中文為依來源英文所作的譯文並附英文原文，標「起源心金新增」的是原版心金沒有的進化路線，標「起源心金變更」的附原版方式對照，標「4.0.3 無法進化」的是所需道具無法取得或該方式在本作無效；超極巨化型態不是進化階段，未列入進化表。標「不可取得」的寶可夢未在 4.0.3 登場，進化、特性、種族值與招式表為遊戲資料中為它設定的內容，正常遊玩無法取得；標「取得未確認」的取得方式尚未確認。特性展開後的「數值效果」於 2026-12-15 補上並全面擴充，共 224 種特性（原威力／傷害／命中倍率 100 種，本次新增 124 種、擴充 7 種）：除威力／傷害／命中百分比外，也寫明速度倍率、攻擊／防禦／特攻／特防／速度等能力階級升降與換算（+1階＝1.5倍／+50%、+2階＝2倍／+100%、−1階≈0.67倍／約−33%）、HP回復或損失比例（分數同時換算百分比）、接觸或觸發機率、要害率階級與機率、反傷比例、重量倍率與優先度。數值以起源心金 4.0.3 官方特性頁為優先（標「起源心金數值」）；起源心金未變更者沿用神奇寶貝百科原版數值並註明；起源心金有變更但來源未公布幅度者標明未確認，不臆測數字。每個特性下方都附起源心金特性頁與（原版有的）神奇寶貝百科特性頁超連結，可點開核對。來源未公布而標未確認的項目：「火焰皮膚」的威力提升幅度、「飛毛腿」速度與攻擊的提升幅度、「戰鬥盔甲」新增反傷的比例、「水幕」水流環回復是否成立、「孢子」50%總機率中三種狀態的分配、「超級日光」晴天倍率的套用細節，以及「腐蝕」與另一屬性的疊加方式。獲取地點與方式同樣來自該圖鑑每隻寶可夢的「Where to find it」（於 2026-12-15 抓取打包）：野生遇敵 4,203 條（地點、方式、等級、機率），以及初始夥伴、贈送、定點遇敵、景品兌換、交換、蛋與借出歸還共 170 條，條件文字照來源英文列出；地點中文為對照譯名，浮層中附英文原名與來源連結。摘要行取劇情順序最早的地點（衝浪、釣竿、頭錘、碎岩等需工具的方式會往後排，特殊方式的實際開放條件見浮層英文說明），沒有直接取得方式時改寫進化／繁殖／化石復活，不可取得的寫原因類別、浮層附完整原因中英文。相同地點、方式、等級與機率的時段與樓層已合併顯示；早上為 4:00–9:59、白天 10:00–19:59、夜晚 20:00–3:59。狩獵地帶需選定所列區域，候選機率來源未固定；捕蟲大會的數字為權重而非百分比；帕爾公園固定捕捉依星期換表（入場 $10,000、自備精靈球），日期限定遇敵只在該日期取代 1% 草叢欄位。超級噴火龍、水晶大岩蛇、裝甲超夢、洛托姆與代歐奇希斯型態、起源型態騎拉帝納、達摩模式、永恆之花花葉蒂、解放胡帕、鬃岩狼人其他型態等不在列表中的型態，取得方式寫在該隻的浮層「型態附註」。版面說明：每張展開固定為八張卡片長，「獲取」摘要行在一般／閃光圖下方、進化欄上方，高度由學習機與教授欄各少一列挪出，各欄位在每張卡的起始位置相同，招式一列一行並對齊等級／編號、招式名、屬性、分類、威力、命中欄位（手機窄欄時分類與命中改在點開的效果說明裡）；等級欄只寫數字（「進化」為進化時學習），學習機欄只寫編號（H 開頭為 HM），屬性欄的「超能」為超能力、分類欄的「物／特／變」為物理／特殊／變化，招式英文名與 PP 在點開的效果說明裡。與進化前相比新增的招式以底色標示、學習等級不同的以紅色加底線的等級標示，欄位標題旁的「●數字」為該欄不同之處的數量；沒有進化前的寶可夢不標示，有多個進化前型態時以其聯集比較。招式欄放不下的部分可在欄內捲動，已展開卡片的同一欄會同步捲動，欄位保持對齊。寶可夢相關圖像版權屬任天堂／Creatures／GAME FREAK。
+  資料與小圖來源：<a href="https://wiki.52poke.com/zh-hant/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E5%88%97%E8%A1%A8%EF%BC%88%E6%8C%89%E5%85%A8%E5%9B%BD%E5%9B%BE%E9%89%B4%E7%BC%96%E5%8F%B7%EF%BC%89" target="_blank" rel="noopener">神奇寶貝百科「寶可夢列表（按全國圖鑑編號）」</a>，於 2026-12-14 抓取打包。點任一隻會在卡片裡展開一般／閃光圖對照，以及起源心金 4.0.3 的進化等級與條件、特性、種族值、等級／學習機／教授招式；展開內容裡的百科連結需要網路，其餘功能離線可用。招式表來源：<a href="https://originheartgold.github.io/pokemon/" target="_blank" rel="noopener">Origin HeartGold English 圖鑑</a>（資料讀自起源心金 4.0.3／英文版 v1.0.0-rc8 的遊戲資料，於 2026-12-14 抓取打包），招式中文名與中文效果說明對照<a href="https://wiki.52poke.com/zh-hant/%E6%8B%9B%E5%BC%8F%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「招式列表」</a>；展開招式後附的英文效果、優先度、目標與「起源心金變更」來自 <a href="https://originheartgold.github.io/moves/" target="_blank" rel="noopener">Origin HeartGold English 招式圖鑑</a>，中英文說明有差異時以英文與變更欄為準。種族值、教授招式與教授地點同樣來自該圖鑑（圖鑑列表、<a href="https://originheartgold.github.io/tutors/" target="_blank" rel="noopener">教授招式總表</a>與<a href="https://originheartgold.github.io/stat-changes/" target="_blank" rel="noopener">種族值變更頁</a>，於 2026-12-14 抓取打包）；教授地點的中文為對照譯名，括號內為來源英文原名，費用與任務條件照來源列出。教授招式以種族計算，地區型態與原種相同；爆炸烈焰／瘋狂植物／加農水炮（僅各世代御三家的最終進化型）與衝浪（僅皮卡丘）依來源任務說明補入各隻的教授表；「頭錘」教授在 25 號道路（免費），但來源未公布完整可學名單，故未列入各隻的教授表。特性（一般／隱藏）與英文效果來自該圖鑑的<a href="https://originheartgold.github.io/abilities/" target="_blank" rel="noopener">特性圖鑑</a>與寶可夢列表，於 2026-12-15 抓取打包；特性中文名與原版中文說明對照<a href="https://wiki.52poke.com/zh-hant/%E7%89%B9%E6%80%A7%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">神奇寶貝百科「特性列表」</a>，起源心金改過或新增的特性，中文效果為依來源英文效果所作的譯文，新增特性的中文名亦為譯名（「超級日光」「火焰鬃毛」「龍皮膚」為官方中文名），中英文有差異時以英文為準；「月光守護者」在遊戲內沒有名稱，為來源所記的別稱。進化等級與條件同樣來自該圖鑑，於 2026-12-15 抓取打包；道具中文名為官方譯名，條件中文為依來源英文所作的譯文並附英文原文，標「起源心金新增」的是原版心金沒有的進化路線，標「起源心金變更」的附原版方式對照，標「4.0.3 無法進化」的是所需道具無法取得或該方式在本作無效；超極巨化型態不是進化階段，未列入進化表。標「不可取得」的寶可夢未在 4.0.3 登場，進化、特性、種族值與招式表為遊戲資料中為它設定的內容，正常遊玩無法取得；標「取得未確認」的取得方式尚未確認。特性展開後的「數值效果」於 2026-12-15 補上並全面擴充，共 224 種特性（原威力／傷害／命中倍率 100 種，本次新增 124 種、擴充 7 種）：除威力／傷害／命中百分比外，也寫明速度倍率、攻擊／防禦／特攻／特防／速度等能力階級升降與換算（+1階＝1.5倍／+50%、+2階＝2倍／+100%、−1階≈0.67倍／約−33%）、HP回復或損失比例（分數同時換算百分比）、接觸或觸發機率、要害率階級與機率、反傷比例、重量倍率與優先度。數值以起源心金 4.0.3 官方特性頁為優先（標「起源心金數值」）；起源心金未變更者沿用神奇寶貝百科原版數值並註明；起源心金有變更但來源未公布幅度者標明未確認，不臆測數字。每個特性下方都附起源心金特性頁與（原版有的）神奇寶貝百科特性頁超連結，可點開核對。來源未公布而標未確認的項目：「火焰皮膚」的威力提升幅度、「飛毛腿」速度與攻擊的提升幅度、「戰鬥盔甲」新增反傷的比例、「水幕」水流環回復是否成立、「孢子」50%總機率中三種狀態的分配、「超級日光」晴天倍率的套用細節，以及「腐蝕」與另一屬性的疊加方式。獲取地點與方式同樣來自該圖鑑每隻寶可夢的「Where to find it」（於 2026-12-15 抓取打包）：野生遇敵 4,203 條（地點、方式、等級、機率），以及初始夥伴、贈送、定點遇敵、景品兌換、交換、蛋與借出歸還共 170 條，條件文字照來源英文列出；地點中文為對照譯名，浮層中附英文原名與來源連結。摘要行取劇情順序最早的地點（衝浪、釣竿、頭錘、碎岩等需工具的方式會往後排，特殊方式的實際開放條件見浮層英文說明），沒有直接取得方式時改寫進化／繁殖／化石復活，不可取得的寫原因類別、浮層附完整原因中英文。相同地點、方式、等級與機率的時段與樓層已合併顯示；早上為 4:00–9:59、白天 10:00–19:59、夜晚 20:00–3:59。狩獵地帶需選定所列區域，候選機率來源未固定；捕蟲大會的數字為權重而非百分比；帕爾公園固定捕捉依星期換表（入場 $10,000、自備精靈球），日期限定遇敵只在該日期取代 1% 草叢欄位。超級噴火龍、水晶大岩蛇、裝甲超夢、洛托姆與代歐奇希斯型態、起源型態騎拉帝納、達摩模式、永恆之花花葉蒂、解放胡帕、鬃岩狼人其他型態等不在列表中的型態，取得方式寫在該隻的浮層「型態附註」。版面說明：每張展開固定為八張卡片長，「獲取」摘要行在一般／閃光圖下方、進化欄上方，高度由學習機與教授欄各少一列挪出，各欄位在每張卡的起始位置相同，招式一列一行並對齊等級／編號、招式名、屬性、分類、威力、命中欄位；等級欄只寫數字（「進化」為進化時學習），學習機欄只寫編號（H 開頭為 HM），屬性欄的「超能」為超能力，分類欄以顏色標示「物攻」（物理）／「特攻」（特殊）／「變化」，命中欄為命中率百分比，攻擊招寫「必中」表示不會落空、變化招寫「—」表示不判定命中，招式英文名與 PP 在點開的效果說明裡。與進化前相比新增的招式以底色標示、學習等級不同的以紅色加底線的等級標示，欄位標題旁的「●數字」為該欄不同之處的數量；沒有進化前的寶可夢不標示，有多個進化前型態時以其聯集比較。招式欄放不下的部分可在欄內捲動，已展開卡片的同一欄會同步捲動，欄位保持對齊。寶可夢相關圖像版權屬任天堂／Creatures／GAME FREAK。
 </footer>
 </div>
 
@@ -667,7 +678,13 @@ var DIFF=DATA.map(function(d,i){
   return {lv:lv,tm:tm,tut:tut};
 });
 function typeAbbr(tp){return tp==="超能力"?"超能":tp}
-function catAbbr(c){return c==="物理"?"物":c==="特殊"?"特":"變"}
+function catLabel(c){return c==="物理"?"物攻":c==="特殊"?"特攻":"變化"}
+function catClass(c){return c==="物理"?"cat-phys":c==="特殊"?"cat-spec":"cat-stat"}
+/* accuracy: a number is a percentage; "—" on a damaging move never
+   misses, on a status move it means no accuracy check */
+function accText(m){return typeof m[5]==="number"?m[5]+"%":m[3]==="變化"?"—":"必中"}
+function accHtml(m){return typeof m[5]==="number"?m[5]+"<span class='pct'>%</span>":accText(m)}
+function accTitle(m){return typeof m[5]==="number"?"命中率 "+m[5]+"%":m[3]==="變化"?"命中率 —（不判定命中）":"必中（不會落空）"}
 function moveRows(i,str,kind){
   var diff=DIFF[i],diffs=0;
   var html=str.split(",").map(function(pair,idx){
@@ -678,7 +695,7 @@ function moveRows(i,str,kind){
     else if(kind==="tm"){label=code>200?"H"+("0"+(code-200)).slice(-2):String(code);
       full=(code>200?"HM"+("0"+(code-200)).slice(-2):"TM"+(code<10?"0"+code:code))+" "+m[0]}
     else{label=code===0?"進化":String(code);full=(code===0?"進化時":"Lv."+code)+" "+m[0]}
-    var cls="",title=full+" · "+m[1]+"（點看效果與可學寶可夢）";
+    var cls="",title=full+" · "+m[1]+" · "+catLabel(m[3])+" 威力"+m[4]+" 命中"+accText(m)+"（點看效果與可學寶可夢）";
     if(diff){
       if(kind==="lv"){
         if(!diff.lv[mid]){cls=" diff-new";diffs++;title="與進化前相比新增："+title}
@@ -692,9 +709,9 @@ function moveRows(i,str,kind){
       +"' aria-expanded='false' aria-controls='"+fxId+"'>"
       +"<span class='mv-lab'>"+label+"</span><span class='mv-name"+(m[0].length>=6?" xlong":m[0].length>=5?" long":"")+"'>"+esc(m[0])+"</span>"
       +"<span class='tpill mv-type c"+TYPES.indexOf(m[2])+(m[2]==="電"?" light":"")+"' title='"+m[2]+"'>"+typeAbbr(m[2])+"</span>"
-      +"<span class='mv-cat' title='"+m[3]+"'>"+catAbbr(m[3])+"</span>"
+      +"<span class='mv-cat "+catClass(m[3])+"' title='"+(m[3]==="變化"?"變化招式":m[3]+"（"+catLabel(m[3])+"）")+"'>"+catLabel(m[3])+"</span>"
       +"<span class='mv-num"+(isNaN(m[4])&&m[4]!=="—"?" wide":"")+"' title='威力'>"+m[4]+"</span>"
-      +"<span class='mv-num mv-acc' title='命中'>"+m[5]+"</span></button>";
+      +"<span class='mv-num mv-acc' title='"+accTitle(m)+"'>"+accHtml(m)+"</span></button>";
   }).join("");
   return {html:html,diffs:diffs};
 }
@@ -704,12 +721,12 @@ function moveTable(i,title,str,kind,emptyText,slots){
   var body=n?r.html:"<div class='mv-empty-row'>"+emptyText+"</div>";
   for(var k=(n||1);k<slots;k++)body+="<div class='mv-fill' aria-hidden='true'></div>";
   return "<div class='sec move-sec mv-sec-"+kind+"'><div class='mv-head'>"
-    +"<span class='mv-title' title='"+title+"（欄位：等級／編號、招式名、屬性、分類、威力、命中"+(n>slots?"；這一欄可上下捲動，其他已展開卡片的同一欄會同步捲動":"")+"）'>"
+    +"<span class='mv-title' title='"+title+"（欄位：等級／編號、招式名、屬性、分類（物攻／特攻／變化）、威力、命中率"+(n>slots?"；這一欄可上下捲動，其他已展開卡片的同一欄會同步捲動":"")+"）'>"
     +title+"<span class='n'>"+n+"招</span>"
     +(r.diffs?"<span class='diff-count' title='與進化前相比新增或學習等級不同的招式數'>●"+r.diffs+"</span>":"")
     +(n>slots?"<span class='diff-count' style='color:var(--muted)' title='可上下捲動，其他已展開卡片的同一欄會同步捲動'>↕</span>":"")
-    +"</span><span class='fh fh-cat'>類</span>"
-    +"<span class='fh fh-num'>威力</span><span class='fh fh-num fh-acc'>命中</span></div>"
+    +"</span><span class='fh fh-cat' title='分類：物攻／特攻／變化'>分類</span>"
+    +"<span class='fh fh-num'>威力</span><span class='fh fh-num fh-acc' title='命中率'>命中</span></div>"
     +"<div class='moves-scroll' data-kind='"+kind+"' style='height:"+(slots*18)+"px' tabindex='0' aria-label='"+title+"，可捲動'>"
     +body+"</div></div>";
 }
@@ -739,7 +756,7 @@ function moveFxHtml(mid,kind){
   var m=MOVES[mid];if(!m)return "";
   var prio=(m[9]>0?"+":"")+m[9];
   var fields="<span class='tpill c"+TYPES.indexOf(m[2])+(m[2]==="電"?" light":"")+"'>"+m[2]+"</span>"
-    +"<span>"+m[3]+"</span><span>威力 "+m[4]+"</span><span>命中 "+m[5]+"</span><span>PP "+m[6]+"</span>"
+    +"<span class='"+catClass(m[3])+"'>"+(m[3]==="變化"?"變化":m[3]+"（"+catLabel(m[3])+"）")+"</span><span>威力 "+m[4]+"</span><span>命中率 "+accText(m)+"</span><span>PP "+m[6]+"</span>"
     +"<span>優先度 "+prio+"</span>"+(m[10]?"<span>目標："+esc(m[10])+"</span>":"");
   var loc="";
   if(kind==="tutor"&&TUTORS[mid]){
@@ -1435,7 +1452,12 @@ window.addEventListener("resize",syncToolbar);
 window.addEventListener("orientationchange",function(){tbManual=false;setTimeout(syncToolbar,60)});
 syncToolbar();
 
-/* single-file offline download: embed both sprite sheets as data URLs */
+/* Single-file offline download: embed both sprite sheets as base64 in a
+   head script that applies them directly to the .sprite elements. Do NOT
+   put the data URLs into the --sheet-* CSS variables instead: a multi-MB
+   data URL substituted through var() renders no images at all when the
+   downloaded file is opened locally in Chrome (the online page is fine
+   because the variables there hold ordinary asset URLs). */
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3600)}
 function toDataURL(url){
   return fetch(url).then(function(r){if(!r.ok)throw new Error(url);return r.blob()}).then(function(b){
@@ -1445,7 +1467,7 @@ function toDataURL(url){
 $("dlBtn").addEventListener("click",function(){
   var btn=this;btn.disabled=true;btn.style.opacity=.6;
   toast("正在打包圖片與資料，請稍等…");
-  var cs=getComputedStyle(document.documentElement);function sheet(name){var v=cs.getPropertyValue(name).trim();var m=v.match(/url\("?([\s\S]*?)"?\)$/);return m?m[1]:v}((window.__sheetNormal&&window.__sheetShiny)?Promise.resolve(["data:image/webp;base64,"+window.__sheetNormal,"data:image/webp;base64,"+window.__sheetShiny]):Promise.all([toDataURL(sheet("--sheet-normal")),toDataURL(sheet("--sheet-shiny"))])).then(function(urls){
+  var cs=getComputedStyle(document.documentElement);function sheet(name){var v=cs.getPropertyValue(name).trim();var m=v.match(/url\("?([\s\S]*?)"?\)$/);return m?m[1]:v}Promise.all([toDataURL(sheet("--sheet-normal")),toDataURL(sheet("--sheet-shiny"))]).then(function(urls){
     var clone=document.documentElement.cloneNode(true);
     var sec=clone.querySelector("#sections");if(sec)sec.innerHTML="";
     var eb=clone.querySelector("#expandBtn");if(eb){eb.textContent="▾ 一鍵全開";eb.setAttribute("aria-pressed","false");eb.disabled=false;eb.style.opacity=""}
@@ -1454,17 +1476,23 @@ $("dlBtn").addEventListener("click",function(){
     clone.querySelector("body").className="";
     var tb=clone.querySelector("#toolbarToggle");if(tb){tb.textContent="⌃ 隱藏操作欄";tb.setAttribute("aria-expanded","true")}
     var pops=clone.querySelectorAll(".fx-pop");for(var pi=0;pi<pops.length;pi++)pops[pi].remove();
-    var sts=clone.querySelectorAll("style");for(var si=0;si<sts.length;si++){if(sts[si].textContent.length>100000&&sts[si].textContent.indexOf("data:image/webp;base64,")>=0)sts[si].remove()}
+    /* Re-downloading from an offline copy: drop its embedded sheet script
+       so the images are not packed twice. The marker is split here so this
+       script's own text never matches. */
+    var scripts=clone.querySelectorAll("script");
+    for(var si=0;si<scripts.length;si++)if(scripts[si].textContent.indexOf("__sheet"+"Normal=")>-1)scripts[si].remove();
     var html="<!doctype html>\n"+clone.outerHTML;
-    var b64=function(u){var i=u.indexOf(",");return i>=0?u.slice(i+1):u};
-    var embed="<script>window.__sheetNormal=\""+b64(urls[0])+"\";window.__sheetShiny=\""+b64(urls[1])+"\";<\/script>";
-    if(html.indexOf('<script src="sprites-normal-1.js"><\/script>')>=0){
-      html=html.replace('<script src="sprites-normal-1.js"><\/script>',embed);
-      html=html.replace(/<script src="sprites-[^"]*"><\/script>\s*/g,"");
-    }else{
-      html=html.replace(/<script>window\.__sheetNormal="[^"]*";window\.__sheetShiny="[^"]*";<\/script>/,embed);
-      if(html.indexOf("window.__sheetNormal=\"")<0)html=html.replace("</head>",embed+"</head>");
-    }
+    html=html.split("--sheet-normal:url(assets/sprites-"+"normal.webp)").join("--sheet-normal:none");
+    html=html.split("--sheet-shiny:url(assets/sprites-"+"shiny.webp)").join("--sheet-shiny:none");
+    /* Strip whatever MIME type the fetch reported and re-declare webp. */
+    var b64=urls.map(function(u){return u.slice(u.indexOf(",")+1)});
+    var inject="<script>\nwindow.__sheet"+"Normal=\""+b64[0]+"\";\nwindow.__sheet"+"Shiny=\""+b64[1]+"\";\n"
+      +"(function(){var css=\"\";\n"
+      +"if(window.__sheet"+"Normal&&window.__sheet"+"Normal.length>1000){var n='url(\"data:image/webp;base64,'+window.__sheet"+"Normal+'\")';css+='.sprite{background-image:'+n+'} .sprite.always-normal{background-image:'+n+'!important} :root{--sheet-normal:'+n+'}';}\n"
+      +"if(window.__sheet"+"Shiny&&window.__sheet"+"Shiny.length>1000){var h='url(\"data:image/webp;base64,'+window.__sheet"+"Shiny+'\")';css+='body.shiny .sprite{background-image:'+h+'} .sprite.always-shiny{background-image:'+h+'!important} :root{--sheet-shiny:'+h+'}';}\n"
+      +"if(css){var st=document.createElement(\"style\");st.textContent=css;document.head.appendChild(st);}\n"
+      +"})();\n</"+"script>\n";
+    html=html.replace("</head>",inject+"</head>");
     var blob=new Blob([html],{type:"text/html;charset=utf-8"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download="寶可夢全國圖鑑離線版.html";document.body.appendChild(a);a.click();a.remove();
