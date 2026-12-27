@@ -268,10 +268,11 @@ button.evo-link:focus-visible,.evo-info:focus-visible,.ab-name button:focus-visi
 .cat-spec{color:var(--cat-spec)}
 .cat-stat{color:var(--cat-stat)}
 .fx-fields .cat-phys,.fx-fields .cat-spec{font-weight:700}
-.mv-num{font-size:10.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* power is bold; accuracy is not, and no divider sits between them */
+.mv-num{font-size:10.5px;font-weight:700;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mv-num.wide{font-size:8.5px;letter-spacing:-1px}
-/* accuracy: bare number (no %) */
-.mv-acc{font-size:10px;font-weight:600;color:var(--ink);letter-spacing:-.3px}
+/* accuracy: bare number (no %), regular weight */
+.mv-acc{font-size:10px;font-weight:400;color:var(--ink);letter-spacing:-.3px}
 /* difference vs the pre-evolution, at a glance */
 .mv-row.diff-new{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .mv-row.diff-new .mv-lab{color:var(--accent);font-weight:700}
