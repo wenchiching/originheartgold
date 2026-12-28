@@ -43,7 +43,7 @@ h1 .ball::after{content:"";position:absolute;left:50%;top:50%;width:.26em;height
 .search{flex:1 1 220px;position:relative}
 .search input{width:100%;min-height:44px;padding:10px 38px 10px 40px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:16px;outline:none}
 .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
-.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
 .search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:18px;display:none}
 select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 10px;font-size:15px}
 .btn{min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 14px;font-size:15px;display:inline-flex;align-items:center;gap:7px}
@@ -137,11 +137,13 @@ footer a{color:var(--navy)}
   border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow)}
 body.tb-collapsed .toolbar{display:none}
 body.tb-collapsed #toolbarToggle{display:block}
-@media (orientation:landscape) and (max-height:540px){
-  #toolbarToggle{display:block}
-  .toolbar{padding-right:132px}
-  header{padding-top:14px}
-}
+/* tb-landscape is set from the screen's physical orientation (see
+   syncToolbar), not a viewport media query: opening the on-screen
+   keyboard shrinks the viewport height, which would flip an
+   orientation/max-height query mid-typing and make the toolbar jump. */
+body.tb-landscape #toolbarToggle{display:block}
+body.tb-landscape .toolbar{padding-right:132px}
+body.tb-landscape header{padding-top:14px}
 /* fixed-height aligned detail sections (heights sum to the 8-card cap) */
 .sec{border-top:1px solid var(--line)}
 .sec-head{height:20px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
@@ -1441,9 +1443,24 @@ sectionsEl.addEventListener("scroll",function(e){
 
 /* Toolbar: auto-collapsed on landscape phones (it eats most of the short
    height), always reopenable from the floating button. A manual choice
-   sticks until the orientation class changes. */
+   sticks until the orientation class changes.
+   Landscape is read from the screen's physical orientation, never from
+   the viewport size: tapping the search box opens the on-screen
+   keyboard, which shrinks innerHeight (in WebViews and some browsers)
+   until width > height, and a viewport-based check then mistook a
+   portrait phone for a landscape one and hid the toolbar — search box
+   included — the moment it was tapped. The screen size does not change
+   when the keyboard opens. As a backstop, the toolbar also never
+   auto-collapses while focus is inside it. */
 var tbBtn=$("toolbarToggle"),tbManual=false,tbLandscape=null;
-function tbIsLandscapePhone(){return window.innerWidth>window.innerHeight&&window.innerHeight<=540}
+function tbIsLandscapePhone(){
+  var scr=window.screen||{},sw=scr.width,sh=scr.height;
+  var shortSide=(sw&&sh)?Math.min(sw,sh):Math.min(window.innerWidth,window.innerHeight);
+  var type=scr.orientation&&scr.orientation.type;
+  if(type)return type.indexOf("landscape")===0&&shortSide<=540;
+  if(sw&&sh)return sw>sh&&sh<=540;
+  return window.innerWidth>window.innerHeight&&window.innerHeight<=540;
+}
 function setToolbarCollapsed(collapsed){
   document.body.classList.toggle("tb-collapsed",collapsed);
   tbBtn.textContent=collapsed?"⌄ 顯示操作欄":"⌃ 隱藏操作欄";
@@ -1451,15 +1468,27 @@ function setToolbarCollapsed(collapsed){
 }
 function syncToolbar(){
   var land=tbIsLandscapePhone();
+  document.body.classList.toggle("tb-landscape",land);
   if(land!==tbLandscape){tbLandscape=land;tbManual=false}
-  if(!tbManual)setToolbarCollapsed(land);
+  if(tbManual)return;
+  var ae=document.activeElement;
+  if(land&&ae&&ae.closest&&ae.closest("#toolbar"))return;
+  setToolbarCollapsed(land);
 }
 tbBtn.addEventListener("click",function(){
   tbManual=true;
   setToolbarCollapsed(!document.body.classList.contains("tb-collapsed"));
 });
+/* If rotation was deferred because the search box had focus, collapse
+   once focus leaves the toolbar. */
+$("toolbar").addEventListener("focusout",function(e){
+  if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("#toolbar"))return;
+  setTimeout(syncToolbar,0);
+});
 window.addEventListener("resize",syncToolbar);
 window.addEventListener("orientationchange",function(){tbManual=false;setTimeout(syncToolbar,60)});
+if(window.screen&&screen.orientation&&screen.orientation.addEventListener)
+  screen.orientation.addEventListener("change",function(){tbManual=false;setTimeout(syncToolbar,60)});
 syncToolbar();
 
 /* Single-file offline download: embed both sprite sheets as base64 in a
